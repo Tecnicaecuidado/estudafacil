@@ -1,0 +1,1391 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EstudaFácil — @tecniecuidado</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--p:#7c3aed;--pd:#6d28d9;--pl:#a78bfa;--pp:#f5f3ff;--text:#1e1b2e;--soft:#64748b;--bg:#f8f7fc;--white:#fff;--radius:18px;}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+body{font-family:'Nunito',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;}
+
+/* ACESSO */
+#tela-acesso{min-height:100vh;display:flex;align-items:center;justify-content:center;background:#0f0a1a;position:relative;overflow:hidden;}
+.orb{position:absolute;border-radius:50%;filter:blur(80px);opacity:.35;animation:floatOrb 8s ease-in-out infinite;}
+.orb1{width:400px;height:400px;background:#7c3aed;top:-100px;left:-100px;}
+.orb2{width:300px;height:300px;background:#4f46e5;bottom:-80px;right:-80px;animation-delay:-3s;}
+.orb3{width:200px;height:200px;background:#a855f7;top:50%;left:60%;animation-delay:-5s;}
+@keyframes floatOrb{0%,100%{transform:translateY(0)}50%{transform:translateY(-30px)}}
+.ac-card{position:relative;z-index:1;width:100%;max-width:400px;margin:20px;background:rgba(255,255,255,.06);backdrop-filter:blur(20px);border:1px solid rgba(255,255,255,.1);border-radius:28px;padding:36px 28px;animation:slideUp .6s cubic-bezier(.16,1,.3,1) both;}
+@keyframes slideUp{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:translateY(0)}}
+.ac-icon{width:72px;height:72px;background:linear-gradient(135deg,#7c3aed,#a78bfa);border-radius:22px;display:flex;align-items:center;justify-content:center;font-size:34px;margin:0 auto 14px;box-shadow:0 12px 40px rgba(124,58,237,.4);}
+.ac-title{text-align:center;font-size:26px;font-weight:900;color:#fff;}
+.ac-title em{color:#a78bfa;font-style:normal;}
+.ac-sub{text-align:center;font-size:11px;color:rgba(255,255,255,.35);letter-spacing:1.5px;text-transform:uppercase;margin-bottom:28px;}
+.ac-label{font-size:11px;font-weight:700;color:rgba(255,255,255,.4);letter-spacing:1.5px;text-transform:uppercase;display:block;margin-bottom:8px;}
+.ac-iw{position:relative;margin-bottom:12px;}
+.ac-input{width:100%;padding:14px 44px 14px 16px;background:rgba(255,255,255,.08);border:1.5px solid rgba(255,255,255,.1);border-radius:13px;font-family:'Nunito',sans-serif;font-size:15px;font-weight:700;color:#fff;letter-spacing:2px;text-transform:uppercase;outline:none;transition:.25s;}
+.ac-input::placeholder{color:rgba(255,255,255,.25);letter-spacing:0;font-weight:600;text-transform:none;}
+.ac-input:focus{border-color:#7c3aed;background:rgba(124,58,237,.08);box-shadow:0 0 0 4px rgba(124,58,237,.15);}
+.ac-eye{position:absolute;right:13px;top:50%;transform:translateY(-50%);background:none;border:none;cursor:pointer;font-size:16px;color:rgba(255,255,255,.4);padding:4px;}
+.ac-btn{width:100%;padding:15px;background:linear-gradient(135deg,#7c3aed,#6d28d9);border:none;border-radius:13px;font-family:'Nunito',sans-serif;font-size:15px;font-weight:800;color:#fff;cursor:pointer;box-shadow:0 8px 24px rgba(124,58,237,.35);transition:.25s;}
+.ac-btn:hover{transform:translateY(-2px);}
+.ac-erro{display:none;align-items:center;gap:8px;background:rgba(239,68,68,.15);border:1px solid rgba(239,68,68,.3);border-radius:10px;padding:10px 13px;margin-top:10px;font-size:12px;font-weight:700;color:#fca5a5;animation:shake .4s ease;}
+.ac-erro.show{display:flex;}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+.ac-footer{text-align:center;margin-top:22px;padding-top:18px;border-top:1px solid rgba(255,255,255,.08);font-size:11px;color:rgba(255,255,255,.3);font-weight:600;}
+.ac-footer strong{color:rgba(255,255,255,.5);}
+
+/* APP */
+#app{display:none;}
+.app-header{background:#0f0a1a;padding:14px 20px;position:sticky;top:0;z-index:100;display:flex;align-items:center;justify-content:space-between;}
+.app-logo{width:36px;height:36px;background:linear-gradient(135deg,#7c3aed,#a78bfa);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:18px;}
+.app-name{font-size:17px;font-weight:900;color:#fff;margin-left:10px;}
+.app-name em{color:#a78bfa;font-style:normal;}
+.btn-logout{padding:6px 13px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);border-radius:20px;font-family:'Nunito',sans-serif;font-size:11px;font-weight:700;color:rgba(255,255,255,.4);cursor:pointer;}
+.app-nav{background:#fff;border-bottom:1.5px solid #f1f5f9;display:flex;overflow-x:auto;padding:0 6px;scrollbar-width:none;position:sticky;top:64px;z-index:99;}
+.app-nav::-webkit-scrollbar{display:none;}
+.nav-tab{display:flex;align-items:center;gap:5px;padding:12px 11px;white-space:nowrap;font-size:12px;font-weight:700;color:var(--soft);cursor:pointer;border-bottom:2.5px solid transparent;transition:.2s;background:none;border-top:none;border-left:none;border-right:none;font-family:'Nunito',sans-serif;}
+.nav-tab.active{color:var(--p);border-bottom-color:var(--p);}
+.app-content{max-width:520px;margin:0 auto;padding:16px 14px 80px;}
+.tab-panel{display:none;animation:fadeUp .3s ease both;}
+.tab-panel.active{display:block;}
+@keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+
+/* COMPONENTES */
+.sec-title{font-size:10px;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:var(--soft);margin:18px 0 10px;display:flex;align-items:center;gap:8px;}
+.sec-title::after{content:'';flex:1;height:1px;background:#e2e8f0;}
+.card{background:#fff;border-radius:var(--radius);padding:16px;margin-bottom:12px;box-shadow:0 2px 10px rgba(0,0,0,.05);border:1.5px solid transparent;}
+.ig{margin-bottom:11px;}
+.ig label{display:block;font-size:11px;font-weight:700;color:var(--soft);text-transform:uppercase;letter-spacing:1px;margin-bottom:5px;}
+.ig input,.ig select{width:100%;padding:11px 13px;border:1.5px solid #e2e8f0;border-radius:11px;font-family:'Nunito',sans-serif;font-size:14px;font-weight:600;color:var(--text);outline:none;transition:.2s;background:#fff;}
+.ig input:focus,.ig select:focus{border-color:var(--p);box-shadow:0 0 0 3px rgba(124,58,237,.1);}
+.btn{padding:11px 18px;border:none;border-radius:11px;font-family:'Nunito',sans-serif;font-size:14px;font-weight:800;cursor:pointer;transition:.2s;display:inline-flex;align-items:center;gap:6px;}
+.btn-primary{background:linear-gradient(135deg,#7c3aed,#6d28d9);color:#fff;box-shadow:0 4px 14px rgba(124,58,237,.3);}
+.btn-secondary{background:#f1f5f9;color:var(--text);}
+.btn-full{width:100%;justify-content:center;}
+.aviso{background:#f5f3ff;border:1.5px solid #c4b5fd;border-radius:13px;padding:11px 13px;display:flex;gap:9px;font-size:12px;font-weight:700;color:#5b21b6;margin-bottom:14px;}
+.badge{display:inline-block;padding:3px 9px;border-radius:20px;font-size:11px;font-weight:800;}
+.bdg-p{background:#f5f3ff;color:#6d28d9;}
+.bdg-b{background:#eff6ff;color:#1d4ed8;}
+.bdg-g{background:#f0fdf4;color:#15803d;}
+.bdg-r{background:#fee2e2;color:#dc2626;}
+.bdg-y{background:#fffbeb;color:#b45309;}
+.bdg-o{background:#fff7ed;color:#c2410c;}
+
+/* BUSCA */
+.busca{width:100%;padding:11px 16px 11px 40px;border:1.5px solid #e2e8f0;border-radius:13px;font-family:'Nunito',sans-serif;font-size:14px;font-weight:600;outline:none;transition:.2s;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='15' height='15' viewBox='0 0 24 24' fill='none' stroke='%2394a3b8' stroke-width='2'%3E%3Ccircle cx='11' cy='11' r='8'/%3E%3Cpath d='m21 21-4.35-4.35'/%3E%3C/svg%3E") no-repeat 13px center;margin-bottom:13px;}
+.busca:focus{border-color:var(--p);}
+
+/* ACCORDION */
+.acc{border:1.5px solid #e2e8f0;border-radius:13px;overflow:hidden;margin-bottom:9px;}
+.acc-h{padding:13px 15px;display:flex;justify-content:space-between;align-items:center;cursor:pointer;background:#fff;font-size:14px;font-weight:700;transition:.2s;}
+.acc-h:hover{background:#faf8ff;}
+.acc-arr{transition:transform .25s;font-size:11px;color:var(--soft);}
+.acc-b{display:none;padding:13px 15px;border-top:1.5px solid #f1f5f9;background:#fafafa;}
+.acc-b.open{display:block;}
+.acc-arr.open{transform:rotate(180deg);}
+
+/* HOME */
+.home-hero{background:linear-gradient(135deg,#0f0a1a,#1e0a3a);border-radius:20px;padding:20px;margin-bottom:14px;position:relative;overflow:hidden;}
+.home-hero::before{content:'📚';position:absolute;right:-10px;bottom:-15px;font-size:80px;opacity:.07;}
+.home-hero h2{font-size:20px;font-weight:900;color:#fff;margin-bottom:3px;}
+.home-hero h2 em{color:#a78bfa;font-style:normal;}
+.home-hero p{font-size:12px;color:rgba(255,255,255,.4);font-weight:600;}
+.home-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-top:13px;}
+.hs{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);border-radius:11px;padding:9px;text-align:center;}
+.hs-n{font-size:18px;font-weight:900;color:#a78bfa;}
+.hs-l{font-size:9px;color:rgba(255,255,255,.35);font-weight:700;text-transform:uppercase;}
+.hg{display:grid;grid-template-columns:1fr 1fr;gap:9px;}
+.hc{background:#fff;border-radius:var(--radius);padding:15px;cursor:pointer;border:1.5px solid transparent;transition:.2s;box-shadow:0 2px 8px rgba(0,0,0,.05);}
+.hc:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(0,0,0,.09);}
+.hc-ico{width:40px;height:40px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:20px;margin-bottom:9px;}
+.hc-name{font-size:13px;font-weight:800;color:var(--text);line-height:1.3;}
+.hc-desc{font-size:11px;color:var(--soft);margin-top:2px;font-weight:600;}
+
+/* CARDS DE CONTEÚDO */
+.item-card{background:#fff;border-radius:14px;padding:14px;margin-bottom:8px;border:1.5px solid #f1f5f9;box-shadow:0 1px 5px rgba(0,0,0,.04);}
+.item-title{font-size:14px;font-weight:800;margin-bottom:4px;display:flex;align-items:center;gap:8px;}
+.item-body{font-size:12px;color:var(--soft);font-weight:600;line-height:1.7;}
+.item-tag{display:inline-block;padding:2px 8px;border-radius:20px;font-size:10px;font-weight:800;background:var(--pp);color:var(--p);margin-top:5px;}
+
+/* TIPOS SANGUÍNEOS */
+.blood-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:14px;}
+.blood-btn{padding:14px 8px;border:2px solid #e2e8f0;border-radius:13px;font-family:'Nunito',sans-serif;font-size:16px;font-weight:900;cursor:pointer;background:#fff;transition:.2s;text-align:center;}
+.blood-btn.sel{border-color:var(--p);background:var(--pp);color:var(--p);}
+.blood-btn:hover{border-color:var(--pl);}
+.blood-result{border-radius:13px;padding:14px;margin-top:4px;}
+
+/* SINAIS VITAIS TABS */
+.sv-tabs{display:flex;gap:6px;margin-bottom:14px;}
+.sv-tab{flex:1;padding:10px;border:1.5px solid #e2e8f0;border-radius:12px;font-family:'Nunito',sans-serif;font-size:12px;font-weight:700;color:var(--soft);cursor:pointer;background:#fff;transition:.2s;text-align:center;}
+.sv-tab.active{border-color:var(--p);background:var(--pp);color:var(--p);}
+.sv-panel{display:none;}
+.sv-panel.active{display:block;animation:fadeUp .3s ease;}
+.sv-row{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid #f1f5f9;}
+.sv-row:last-child{border-bottom:none;}
+.sv-param{font-size:13px;font-weight:700;}
+.sv-val{font-size:13px;font-weight:800;color:var(--p);text-align:right;}
+
+/* TUBOS */
+.tubo-card{border-radius:14px;padding:14px;margin-bottom:9px;border:3px solid;display:flex;gap:12px;align-items:flex-start;}
+.tubo-circulo{width:40px;height:40px;border-radius:50%;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:20px;}
+.tubo-body{flex:1;}
+.tubo-nome{font-size:14px;font-weight:900;}
+.tubo-adit{font-size:11px;font-weight:700;margin-top:2px;}
+.tubo-exames{font-size:12px;font-weight:600;color:var(--soft);margin-top:4px;line-height:1.6;}
+
+/* INJEÇÃO */
+.inj-card{background:#fff;border-radius:14px;margin-bottom:9px;border:1.5px solid #f1f5f9;overflow:hidden;box-shadow:0 1px 5px rgba(0,0,0,.04);}
+.inj-header{padding:13px 15px;display:flex;justify-content:space-between;align-items:center;cursor:pointer;transition:.2s;}
+.inj-header:hover{background:#faf8ff;}
+.inj-titulo{font-size:14px;font-weight:800;}
+.inj-body{display:none;padding:0 15px 14px;}
+.inj-body.open{display:block;}
+.inj-step{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid #f8f7fc;}
+.inj-step:last-child{border-bottom:none;}
+.inj-num{width:24px;height:24px;border-radius:50%;background:var(--p);color:#fff;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:900;flex-shrink:0;margin-top:2px;}
+.inj-txt{font-size:13px;font-weight:600;line-height:1.5;}
+
+/* PREFIXOS */
+.pre-item{display:flex;align-items:flex-start;gap:10px;padding:10px 12px;background:#fff;border-radius:12px;margin-bottom:6px;border:1.5px solid #f1f5f9;}
+.pre-emoji{font-size:22px;flex-shrink:0;width:32px;text-align:center;}
+.pre-body{flex:1;}
+.pre-termo{font-size:14px;font-weight:900;color:var(--p);}
+.pre-sig{font-size:12px;font-weight:700;color:var(--text);margin-top:1px;}
+.pre-ex{font-size:11px;color:var(--soft);font-weight:600;margin-top:2px;}
+
+/* VACINAS */
+.vac-fase{border-radius:13px;overflow:hidden;margin-bottom:9px;border:1.5px solid #e2e8f0;}
+.vac-fase-h{padding:12px 15px;display:flex;justify-content:space-between;align-items:center;cursor:pointer;font-size:14px;font-weight:800;transition:.2s;}
+.vac-fase-h:hover{opacity:.85;}
+.vac-fase-b{display:none;background:#fff;padding:12px 15px;}
+.vac-fase-b.open{display:block;}
+.vac-item{padding:9px 0;border-bottom:1px solid #f1f5f9;font-size:13px;}
+.vac-item:last-child{border-bottom:none;}
+.vac-nome{font-weight:800;margin-bottom:3px;}
+.vac-info{color:var(--soft);font-weight:600;font-size:12px;line-height:1.5;}
+
+/* FARMACOLOGIA */
+.farm-item{background:#fff;border-radius:13px;padding:13px;margin-bottom:8px;border:1.5px solid #f1f5f9;box-shadow:0 1px 4px rgba(0,0,0,.04);}
+.farm-med{font-size:14px;font-weight:900;}
+.farm-classe{font-size:11px;font-weight:700;color:var(--p);margin-top:2px;}
+.farm-acao{font-size:12px;color:var(--soft);font-weight:600;margin-top:5px;line-height:1.6;}
+
+/* METAS / 9 CERTOS */
+.meta-card{border-radius:14px;padding:14px;margin-bottom:9px;border:2px solid;}
+.meta-num{font-size:28px;font-weight:900;margin-bottom:4px;}
+.meta-titulo{font-size:14px;font-weight:800;margin-bottom:6px;}
+.meta-body{font-size:12px;font-weight:600;line-height:1.7;}
+
+/* ABREVIAÇÕES */
+.abrev-item{display:flex;align-items:center;gap:10px;padding:9px 12px;background:#fff;border-radius:11px;margin-bottom:6px;border:1.5px solid #f1f5f9;}
+.abrev-sig{font-size:14px;font-weight:900;color:var(--p);min-width:50px;}
+.abrev-desc{font-size:13px;font-weight:700;color:var(--text);}
+
+@media(max-width:380px){.hg{grid-template-columns:1fr;}.home-stats{grid-template-columns:repeat(2,1fr);}.blood-grid{grid-template-columns:repeat(4,1fr);}}
+
+/* FERIDAS */
+.tecido-card{border-radius:13px;padding:13px;margin-bottom:9px;border:2px solid;}
+.tecido-nome{font-size:14px;font-weight:900;margin-bottom:4px;}
+.tecido-desc{font-size:12px;font-weight:600;line-height:1.6;}
+.cobertura-card{background:#fff;border-radius:13px;padding:13px;margin-bottom:9px;border:1.5px solid #f1f5f9;box-shadow:0 1px 4px rgba(0,0,0,.04);}
+.cob-nome{font-size:14px;font-weight:900;color:var(--p);}
+.cob-ind{font-size:12px;font-weight:700;color:#16a34a;margin-top:3px;}
+.cob-contra{font-size:12px;font-weight:700;color:#dc2626;margin-top:2px;}
+.cob-obs{font-size:12px;color:var(--soft);font-weight:600;margin-top:4px;line-height:1.5;}
+
+/* PATOLOGIAS */
+.pat-card{background:#fff;border-radius:14px;margin-bottom:10px;border:1.5px solid #f1f5f9;overflow:hidden;box-shadow:0 1px 5px rgba(0,0,0,.04);}
+.pat-header{padding:13px 15px;display:flex;justify-content:space-between;align-items:center;cursor:pointer;transition:.2s;}
+.pat-header:hover{opacity:.85;}
+.pat-titulo{font-size:14px;font-weight:900;color:#fff;}
+.pat-body{display:none;padding:13px 15px;background:#fff;}
+.pat-body.open{display:block;}
+.pat-sec{font-size:10px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;color:var(--soft);margin:10px 0 5px;}
+.pat-item{font-size:13px;font-weight:600;color:var(--text);padding:3px 0;line-height:1.5;}
+.pat-item::before{content:'• ';color:var(--p);}
+
+/* QUIZ */
+.quiz-opcao{width:100%;padding:13px 16px;margin-bottom:8px;border:2px solid #e2e8f0;border-radius:13px;font-family:'Nunito',sans-serif;font-size:13px;font-weight:700;color:var(--text);cursor:pointer;background:#fff;transition:.2s;text-align:left;}
+.quiz-opcao:hover:not(:disabled){border-color:var(--p);background:var(--pp);}
+.quiz-opcao.certa{border-color:#16a34a;background:#f0fdf4;color:#15803d;}
+.quiz-opcao.errada{border-color:#dc2626;background:#fef2f2;color:#991b1b;}
+.quiz-opcao:disabled{cursor:default;}
+.quiz-prog{height:6px;background:#f1f5f9;border-radius:20px;overflow:hidden;margin-bottom:16px;}
+.quiz-prog-fill{height:100%;background:linear-gradient(90deg,#7c3aed,#a78bfa);border-radius:20px;transition:.4s;}
+</style>
+</head>
+<body>
+
+<!-- ACESSO -->
+<div id="tela-acesso">
+  <div class="orb orb1"></div><div class="orb orb2"></div><div class="orb orb3"></div>
+  <div class="ac-card">
+    <div class="ac-icon">📚</div>
+    <div class="ac-title">Estuda<em>Fácil</em></div>
+    <div class="ac-sub">@tecniecuidado</div>
+    <label class="ac-label">Código de acesso</label>
+    <div class="ac-iw">
+      <input class="ac-input" type="password" id="ac-cod" placeholder="Digite seu código..." autocomplete="off" spellcheck="false">
+      <button class="ac-eye" onclick="toggleOlho()" id="ac-olho">👁️</button>
+    </div>
+    <button class="ac-btn" onclick="verificar()">Entrar no app →</button>
+    <div class="ac-erro" id="ac-erro">❌ Código inválido. Tente novamente.</div>
+    <div class="ac-footer">Não tem código? Fale com <strong>@tecniecuidado</strong></div>
+  </div>
+</div>
+
+<!-- APP -->
+<div id="app">
+  <div class="app-header">
+    <div style="display:flex;align-items:center">
+      <div class="app-logo">📚</div>
+      <div class="app-name" style="margin-left:10px">Estuda<em>Fácil</em></div>
+    </div>
+    <button class="btn-logout" onclick="sair()">Sair</button>
+  </div>
+
+  <div class="app-nav">
+    <button class="nav-tab active" onclick="irTab('home',this)">🏠 Início</button>
+    <button class="nav-tab" onclick="irTab('injecao',this)">💉 Injeções</button>
+    <button class="nav-tab" onclick="irTab('farmaco',this)">💊 Farmaco</button>
+    <button class="nav-tab" onclick="irTab('termos',this)">📖 Termos</button>
+    <button class="nav-tab" onclick="irTab('prefixos',this)">🔤 Prefixos</button>
+    <button class="nav-tab" onclick="irTab('abreviacoes',this)">✂️ Abrev.</button>
+    <button class="nav-tab" onclick="irTab('tubos',this)">🧪 Tubos</button>
+    <button class="nav-tab" onclick="irTab('sangue',this)">🅰️ Sangue</button>
+    <button class="nav-tab" onclick="irTab('metas',this)">🎯 Metas</button>
+    <button class="nav-tab" onclick="irTab('certos',this)">✅ 9 Certos</button>
+    <button class="nav-tab" onclick="irTab('vacinas',this)">💉 Vacinas</button>
+    <button class="nav-tab" onclick="irTab('sinais',this)">💓 Sinais</button>
+    <button class="nav-tab" onclick="irTab('feridas',this)">🩹 Feridas</button>
+    <button class="nav-tab" onclick="irTab('patologias',this)">📋 Patologias</button>
+    <button class="nav-tab" onclick="irTab('quiz',this)">🧠 Quiz</button>
+  </div>
+
+  <div class="app-content">
+
+    <!-- HOME -->
+    <div class="tab-panel active" id="tab-home">
+      <div class="home-hero">
+        <h2>Estuda<em>Fácil</em></h2>
+        <p>Seu guia de estudo para técnico de enfermagem • @tecniecuidado</p>
+        <div class="home-stats">
+          <div class="hs"><div class="hs-n">11</div><div class="hs-l">Sistemas</div></div>
+          <div class="hs"><div class="hs-n">50+</div><div class="hs-l">Termos</div></div>
+          <div class="hs"><div class="hs-n">8</div><div class="hs-l">Tubos</div></div>
+          <div class="hs"><div class="hs-n">100+</div><div class="hs-l">Conteúdos</div></div>
+        </div>
+      </div>
+      <div class="hg">
+        <div class="hc" onclick="irTab('injecao',null)"><div class="hc-ico" style="background:#fef3c7">💉</div><div class="hc-name">Técnicas de Injeção</div><div class="hc-desc">IM, IV, SC, ID</div></div>
+        <div class="hc" onclick="irTab('farmaco',null)"><div class="hc-ico" style="background:#f5f3ff">💊</div><div class="hc-name">Farmacologia</div><div class="hc-desc">Med × Ação</div></div>
+        <div class="hc" onclick="irTab('termos',null)"><div class="hc-ico" style="background:#eff6ff">📖</div><div class="hc-name">Termos Técnicos</div><div class="hc-desc">Por sistema</div></div>
+        <div class="hc" onclick="irTab('prefixos',null)"><div class="hc-ico" style="background:#f0fdf4">🔤</div><div class="hc-name">Prefixos e Sufixos</div><div class="hc-desc">Com exemplos</div></div>
+        <div class="hc" onclick="irTab('abreviacoes',null)"><div class="hc-ico" style="background:#fff7ed">✂️</div><div class="hc-name">Abreviações</div><div class="hc-desc">IM, IV, SC e mais</div></div>
+        <div class="hc" onclick="irTab('tubos',null)"><div class="hc-ico" style="background:#fef2f2">🧪</div><div class="hc-name">Tubos de Coleta</div><div class="hc-desc">Cores e exames</div></div>
+        <div class="hc" onclick="irTab('sangue',null)"><div class="hc-ico" style="background:#fff1f2">🅰️</div><div class="hc-name">Tipos Sanguíneos</div><div class="hc-desc">Compatibilidade</div></div>
+        <div class="hc" onclick="irTab('metas',null)"><div class="hc-ico" style="background:#f0fdfa">🎯</div><div class="hc-name">6 Metas OMS</div><div class="hc-desc">Segurança do paciente</div></div>
+        <div class="hc" onclick="irTab('certos',null)"><div class="hc-ico" style="background:#fafafa">✅</div><div class="hc-name">9 Certos</div><div class="hc-desc">Administração segura</div></div>
+        <div class="hc" onclick="irTab('vacinas',null)"><div class="hc-ico" style="background:#fdf4ff">💉</div><div class="hc-name">Calendário Vacinal</div><div class="hc-desc">RN ao idoso</div></div>
+        <div class="hc" onclick="irTab('sinais',null)" style="grid-column:span 2"><div class="hc-ico" style="background:#f0f9ff">💓</div><div class="hc-name">Sinais Vitais</div><div class="hc-desc">Adulto, infantil e idoso</div></div>
+        <div class="hc" onclick="irTab('feridas',null)"><div class="hc-ico" style="background:#fef2f2">🩹</div><div class="hc-name">Feridas e Curativos</div><div class="hc-desc">Tecidos e coberturas</div></div>
+        <div class="hc" onclick="irTab('patologias',null)"><div class="hc-ico" style="background:#f0fdf4">📋</div><div class="hc-name">Patologias</div><div class="hc-desc">DM, HAS, AVC, IAM...</div></div>
+        <div class="hc" onclick="irTab('quiz',null)" style="grid-column:span 2"><div class="hc-ico" style="background:#fdf4ff">🧠</div><div class="hc-name">Quiz</div><div class="hc-desc">Teste seus conhecimentos!</div></div>
+      </div>
+    </div>
+
+    <!-- INJEÇÕES -->
+    <div class="tab-panel" id="tab-injecao">
+      <div class="aviso">💉 Sempre higienize as mãos e use técnica asséptica.</div>
+      <div id="inj-lista"></div>
+    </div>
+
+    <!-- FARMACOLOGIA -->
+    <div class="tab-panel" id="tab-farmaco">
+      <input class="busca" type="text" id="farm-busca" placeholder="Buscar medicamento ou classe..." oninput="filtrarFarm()">
+      <div id="farm-lista"></div>
+    </div>
+
+    <!-- TERMOS TÉCNICOS -->
+    <div class="tab-panel" id="tab-termos">
+      <input class="busca" type="text" id="termo-busca" placeholder="Buscar termo..." oninput="filtrarTermos()">
+      <div id="termos-lista"></div>
+    </div>
+
+    <!-- PREFIXOS E SUFIXOS -->
+    <div class="tab-panel" id="tab-prefixos">
+      <div class="aviso">🔤 Clique em qualquer prefixo ou sufixo para ver exemplos.</div>
+      <div style="display:flex;gap:6px;margin-bottom:12px">
+        <button class="sv-tab active" style="flex:1" onclick="irPrefTab('pre',this)" id="ptab-pre">Prefixos</button>
+        <button class="sv-tab" style="flex:1" onclick="irPrefTab('suf',this)" id="ptab-suf">Sufixos</button>
+      </div>
+      <input class="busca" type="text" id="pref-busca" placeholder="Buscar..." oninput="filtrarPref()">
+      <div id="pre-lista"></div>
+      <div id="suf-lista" style="display:none"></div>
+    </div>
+
+    <!-- ABREVIAÇÕES -->
+    <div class="tab-panel" id="tab-abreviacoes">
+      <input class="busca" type="text" id="abrev-busca" placeholder="Buscar abreviação..." oninput="filtrarAbrev()">
+      <div id="abrev-lista"></div>
+    </div>
+
+    <!-- TUBOS DE COLETA -->
+    <div class="tab-panel" id="tab-tubos">
+      <div class="aviso">🧪 Ordem de coleta: Hemocultura → Azul → Vermelho → Amarelo → Verde → Roxo → Cinza</div>
+      <div id="tubos-lista"></div>
+    </div>
+
+    <!-- TIPOS SANGUÍNEOS -->
+    <div class="tab-panel" id="tab-sangue">
+      <div class="aviso">🅰️ Toque em um tipo sanguíneo para ver compatibilidade.</div>
+      <div class="blood-grid" id="blood-btns"></div>
+      <div id="blood-result"></div>
+    </div>
+
+    <!-- 6 METAS OMS -->
+    <div class="tab-panel" id="tab-metas">
+      <div class="aviso">🎯 Metas Internacionais de Segurança do Paciente — OMS/JCI</div>
+      <div id="metas-lista"></div>
+    </div>
+
+    <!-- 9 CERTOS -->
+    <div class="tab-panel" id="tab-certos">
+      <div class="aviso">✅ Confira os 9 certos ANTES de qualquer administração de medicamento.</div>
+      <div id="certos-lista"></div>
+    </div>
+
+    <!-- VACINAS -->
+    <div class="tab-panel" id="tab-vacinas">
+      <div class="aviso">💉 Calendário Vacinal do Ministério da Saúde — Brasil</div>
+      <div id="vacinas-lista"></div>
+    </div>
+
+    <!-- SINAIS VITAIS -->
+    <div class="tab-panel" id="tab-sinais">
+      <div class="sv-tabs">
+        <button class="sv-tab active" onclick="irSV('adulto',this)">Adulto</button>
+        <button class="sv-tab" onclick="irSV('infantil',this)">Infantil</button>
+        <button class="sv-tab" onclick="irSV('idoso',this)">Idoso</button>
+        <button class="sv-tab" onclick="irSV('gestante',this)">Gestante</button>
+      </div>
+      <div id="sv-panels"></div>
+    </div>
+
+    <!-- FERIDAS E CURATIVOS -->
+    <div class="tab-panel" id="tab-feridas">
+      <div class="aviso">🩹 Avalie sempre o tecido antes de escolher a cobertura. Confirme com protocolo institucional.</div>
+      <div style="display:flex;gap:6px;margin-bottom:12px;flex-wrap:wrap">
+        <button class="sv-tab active" onclick="irFerida('tecidos',this)">Tipos de Tecido</button>
+        <button class="sv-tab" onclick="irFerida('coberturas',this)">Coberturas</button>
+        <button class="sv-tab" onclick="irFerida('classificacao',this)">Classificação</button>
+      </div>
+      <div id="fp-tecidos"></div>
+      <div id="fp-coberturas" style="display:none"></div>
+      <div id="fp-classificacao" style="display:none"></div>
+    </div>
+
+    <!-- PATOLOGIAS -->
+    <div class="tab-panel" id="tab-patologias">
+      <input class="busca" type="text" id="pat-busca" placeholder="Buscar patologia..." oninput="filtrarPat()">
+      <div id="pat-lista"></div>
+    </div>
+
+    <!-- QUIZ -->
+    <div class="tab-panel" id="tab-quiz">
+      <div id="quiz-inicio">
+        <div style="background:linear-gradient(135deg,#0f0a1a,#1e0a3a);border-radius:20px;padding:24px;text-align:center;margin-bottom:16px">
+          <div style="font-size:40px;margin-bottom:10px">🧠</div>
+          <div style="font-size:20px;font-weight:900;color:#fff;margin-bottom:6px">Quiz <span style="color:#a78bfa">EstudaFácil</span></div>
+          <div style="font-size:13px;color:rgba(255,255,255,.45);font-weight:600">Teste seus conhecimentos de enfermagem</div>
+          <div id="quiz-recorde" style="margin-top:12px;font-size:12px;color:rgba(255,255,255,.4);font-weight:700"></div>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-bottom:14px">
+          <div style="background:#fff;border-radius:13px;padding:13px;text-align:center;border:1.5px solid #f1f5f9">
+            <div style="font-size:22px;font-weight:900;color:var(--p)" id="q-total-pergs">10</div>
+            <div style="font-size:11px;color:var(--soft);font-weight:700;text-transform:uppercase">Perguntas</div>
+          </div>
+          <div style="background:#fff;border-radius:13px;padding:13px;text-align:center;border:1.5px solid #f1f5f9">
+            <div style="font-size:22px;font-weight:900;color:#16a34a">∞</div>
+            <div style="font-size:11px;color:var(--soft);font-weight:700;text-transform:uppercase">Tentativas</div>
+          </div>
+        </div>
+        <div class="ig"><label>Tema</label>
+          <select id="quiz-tema">
+            <option value="todos">Todos os temas</option>
+            <option value="farmacologia">Farmacologia</option>
+            <option value="anatomia">Anatomia e Termos</option>
+            <option value="procedimentos">Procedimentos</option>
+            <option value="seguranca">Segurança do Paciente</option>
+            <option value="sinais">Sinais Vitais</option>
+          </select>
+        </div>
+        <button class="btn btn-primary btn-full" onclick="iniciarQuiz()" style="font-size:16px;padding:14px">🚀 Iniciar Quiz</button>
+      </div>
+      <div id="quiz-jogo" style="display:none"></div>
+      <div id="quiz-resultado" style="display:none"></div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+// ===== ACESSO =====
+const CODIGOS=["ESTUDA2024","ESTUDA001","ESTUDA002","ESTUDA003","ESTUDA004","ESTUDA005","TECNIE-ESTUDA","BASE2024","TECNIE2024","ESPECIAL2024"];
+function init(){
+  if(localStorage.getItem('ef_acesso')==='ok'){mostrarApp();return;}
+  document.getElementById('ac-cod').addEventListener('keypress',e=>{if(e.key==='Enter')verificar();});
+}
+function verificar(){
+  const c=document.getElementById('ac-cod').value.trim().toUpperCase();
+  if(CODIGOS.includes(c)){
+    localStorage.setItem('ef_acesso','ok');
+    const b=document.querySelector('.ac-btn');b.textContent='✓ Acesso liberado!';b.style.background='linear-gradient(135deg,#22c55e,#16a34a)';
+    setTimeout(mostrarApp,600);
+  }else{
+    const e=document.getElementById('ac-erro');e.classList.add('show');
+    setTimeout(()=>e.classList.remove('show'),3000);
+  }
+}
+function toggleOlho(){const i=document.getElementById('ac-cod'),b=document.getElementById('ac-olho');i.type=i.type==='password'?'text':'password';b.textContent=i.type==='password'?'👁️':'🙈';}
+function mostrarApp(){document.getElementById('tela-acesso').style.display='none';document.getElementById('app').style.display='block';iniciarApp();}
+function sair(){if(confirm('Deseja sair?')){localStorage.removeItem('ef_acesso');location.reload();}}
+
+function irTab(id,btn){
+  document.querySelectorAll('.tab-panel').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.nav-tab').forEach(t=>t.classList.remove('active'));
+  document.getElementById('tab-'+id).classList.add('active');
+  if(btn)btn.classList.add('active');
+  else document.querySelectorAll('.nav-tab').forEach(t=>{if(t.getAttribute('onclick')&&t.getAttribute('onclick').includes("'"+id+"'"))t.classList.add('active');});
+}
+function toggleAcc(id){const b=document.getElementById(id),a=document.getElementById('arr-'+id);b.classList.toggle('open');if(a)a.classList.toggle('open');}
+
+// ===== DADOS: INJEÇÕES =====
+const INJECOES=[
+  {nome:'IM — Intramuscular',emoji:'💪',cor:'#7c3aed',passos:[
+    'Higienizar as mãos e calçar luvas de procedimento',
+    'Preparar o medicamento conforme prescrição',
+    'Escolher o local: ventroglúteo (preferencial), dorsoglúteo, vasto lateral da coxa ou deltoide',
+    'Realizar antissepsia com álcool 70% em movimentos circulares. Aguardar secar',
+    'Tracionar levemente a pele e introduzir a agulha em 90°',
+    'Aspirar levemente para verificar se não está em vaso (se sangue, retirar e trocar o local)',
+    'Injetar o medicamento lentamente',
+    'Retirar a agulha rapidamente e comprimir o local com gaze seca',
+    'Não massagear (exceto heparina — não comprimir)',
+    'Registrar: medicamento, dose, local e horário',
+  ],obs:'Agulha: 25x7 ou 25x8 mm | Volume máx: 5 mL (glúteo), 2 mL (deltoide)'},
+  {nome:'IV — Intravenosa',emoji:'💉',cor:'#2563eb',passos:[
+    'Higienizar as mãos e calçar luvas',
+    'Verificar permeabilidade do acesso venoso com SF0,9%',
+    'Preparar o medicamento — verificar diluição correta',
+    'Conectar a seringa ou equipo ao acesso venoso',
+    'Administrar na velocidade prescrita. Observar sinais de reação',
+    'Lavar o acesso com SF0,9% após administração',
+    'Registrar: medicamento, dose, via, horário e intercorrências',
+  ],obs:'Confirmar sempre: diluição correta, velocidade de infusão e compatibilidade'},
+  {nome:'SC — Subcutânea',emoji:'🤏',cor:'#059669',passos:[
+    'Higienizar as mãos e calçar luvas',
+    'Locais: abdome (5cm do umbigo), face anterior da coxa, face posterior do braço',
+    'Realizar rodízio dos locais de aplicação',
+    'Antissepsia com álcool 70%. Aguardar secar',
+    'Fazer prega cutânea com polegar e indicador',
+    'Introduzir agulha em 45° (obesos: 90°)',
+    'Não aspirar (recomendação atual para insulina e heparina)',
+    'Injetar lentamente. Soltar a prega e retirar a agulha',
+    'Comprimir levemente com gaze seca. NÃO massagear (insulina/heparina)',
+    'Registrar local, medicamento e horário',
+  ],obs:'Agulha: 13x4,5 mm (BD Ultra Fine) | Volume máx: 1,5 mL'},
+  {nome:'ID — Intradérmica',emoji:'👆',cor:'#dc2626',passos:[
+    'Higienizar as mãos e calçar luvas',
+    'Local: face interna do antebraço (teste tuberculínico) ou região escapular (BCG)',
+    'Antissepsia com álcool 70%. Aguardar secar completamente',
+    'Esticar a pele com o polegar',
+    'Introduzir a agulha com bisel para cima em ângulo de 10-15°',
+    'Injetar lentamente até formar uma pápula (bolha branca)',
+    'Retirar a agulha sem comprimir ou massagear',
+    'Circular a área com caneta (para testes)',
+    'Orientar o paciente sobre leitura do resultado (72h para PPD)',
+  ],obs:'Agulha: 13x3,8 mm | Volume: 0,1 mL | Forma pápula de 6-10 mm'},
+];
+
+// ===== DADOS: FARMACOLOGIA =====
+const FARMACOS=[
+  {med:'Dipirona (Metamizol)',classe:'Analgésico / Antipirético',acao:'Inibe a síntese de prostaglandinas no SNC. Efeito analgésico e antipirético central.',ef:'Hipotensão (IV rápido), agranulocitose (raro)',via:'VO, IV, IM, retal'},
+  {med:'Paracetamol',classe:'Analgésico / Antipirético',acao:'Inibe a síntese de prostaglandinas centralmente. Não tem ação anti-inflamatória periférica.',ef:'Hepatotoxicidade em doses altas ou uso com álcool',via:'VO, IV'},
+  {med:'Ibuprofeno',classe:'AINE',acao:'Inibe COX-1 e COX-2, reduzindo prostaglandinas. Efeito anti-inflamatório, analgésico e antipirético.',ef:'Gastrite, úlcera, nefrotoxicidade, aumento PA',via:'VO, retal'},
+  {med:'Morfina',classe:'Opioide forte',acao:'Agonista dos receptores μ (mi) no SNC e periférico. Analgesia potente, sedação, euforia.',ef:'Depressão respiratória, constipação, dependência',via:'IV, SC, IM, epidural'},
+  {med:'Tramadol',classe:'Opioide fraco',acao:'Agonista fraco μ e inibe recaptação de serotonina/noradrenalina. Analgesia moderada.',ef:'Náuseas, convulsões, síndrome serotoninérgica',via:'VO, IV, IM'},
+  {med:'Amoxicilina',classe:'Antibiótico — Penicilina',acao:'Inibe síntese da parede celular bacteriana. Bactericida para gram-positivos e alguns gram-negativos.',ef:'Reação alérgica, diarreia, candidíase',via:'VO, IV'},
+  {med:'Ceftriaxona',classe:'Antibiótico — Cefalosporina 3ª geração',acao:'Inibe síntese da parede celular. Amplo espectro contra gram-negativos.',ef:'Flebite, diarreia, reação alérgica cruzada com penicilina',via:'IV, IM'},
+  {med:'Vancomicina',classe:'Antibiótico — Glicopeptídeo',acao:'Inibe síntese da parede celular em bactérias gram-positivas (MRSA).',ef:'"Síndrome do homem vermelho" (infusão rápida), nefrotoxicidade',via:'IV'},
+  {med:'Metronidazol',classe:'Antibiótico / Antiparasitário',acao:'Causa dano ao DNA de bactérias anaeróbias e protozoários.',ef:'Sabor metálico, náusea, neuropatia periférica',via:'VO, IV'},
+  {med:'Omeprazol',classe:'Inibidor da Bomba de Prótons (IBP)',acao:'Inibe irreversivelmente a H⁺/K⁺-ATPase nas células parietais, reduzindo ácido gástrico.',ef:'Hipomagnesemia (uso prolongado), cefaleia',via:'VO, IV'},
+  {med:'Ranitidina',classe:'Antagonista H2',acao:'Bloqueia receptores H2 da histamina nas células parietais, reduzindo secreção ácida.',ef:'Cefaleia, constipação (pouco frequente)',via:'VO, IV, IM'},
+  {med:'Metoclopramida',classe:'Antiemético / Procinético',acao:'Antagonista dopaminérgico (D2). Aumenta motilidade gástrica e tem efeito antiemético central.',ef:'Discinesia tardia, sinais extrapiramidais',via:'VO, IV, IM'},
+  {med:'Ondansetrona',classe:'Antiemético — Antagonista 5-HT3',acao:'Bloqueia receptores serotoninérgicos 5-HT3 no SNC e trato GI, inibindo o reflexo do vômito.',ef:'Cefaleia, constipação, prolongamento QT',via:'VO, IV, IM'},
+  {med:'Captopril',classe:'Anti-hipertensivo — IECA',acao:'Inibe a Enzima Conversora de Angiotensina (ECA), reduzindo angiotensina II e aldosterona.',ef:'Tosse seca (característico), hipotensão, hipercalemia',via:'VO'},
+  {med:'Atenolol',classe:'Anti-hipertensivo — Betabloqueador',acao:'Bloqueia receptores β1 adrenérgicos cardíacos, reduzindo FC e débito cardíaco.',ef:'Bradicardia, broncoespasmo (cuidado em asmáticos)',via:'VO'},
+  {med:'Furosemida',classe:'Diurético de Alça',acao:'Inibe cotransportador Na-K-2Cl na alça de Henle, aumentando excreção de sódio e água.',ef:'Hipocalemia, hipotensão, ototoxicidade (doses altas)',via:'VO, IV, IM'},
+  {med:'Hidroclorotiazida',classe:'Diurético Tiazídico',acao:'Inibe reabsorção de NaCl no túbulo distal.',ef:'Hipocalemia, hiperglicemia, hiperuricemia',via:'VO'},
+  {med:'Insulina Regular',classe:'Hipoglicemiante — Insulina',acao:'Liga-se a receptores de insulina, facilitando captação de glicose pelas células e inibindo gliconeogênese.',ef:'Hipoglicemia, lipodistrofia no local de aplicação',via:'IV, SC, IM'},
+  {med:'Metformina',classe:'Hipoglicemiante — Biguanida',acao:'Reduz gliconeogênese hepática e aumenta sensibilidade à insulina.',ef:'Distúrbios GI, acidose lática (raro)',via:'VO'},
+  {med:'Prednisona',classe:'Corticoide',acao:'Liga-se a receptores intracelulares, inibindo fosfolipase A2 e reduzindo resposta inflamatória e imune.',ef:'Hiperglicemia, osteoporose, imunossupressão, Cushing',via:'VO'},
+  {med:'Dexametasona',classe:'Corticoide',acao:'Potente corticoide sintético com forte ação anti-inflamatória e mínima ação mineralocorticoide.',ef:'Hiperglicemia, supressão adrenal, infecções',via:'VO, IV, IM'},
+  {med:'Adrenalina (Epinefrina)',classe:'Catecolamina — Vasopressor',acao:'Agonista α e β adrenérgico. Aumenta FC, contratilidade cardíaca e vasoconstricção periférica.',ef:'Taquicardia, HAS, arritmias',via:'IV, IM, IO, ETT'},
+  {med:'Atropina',classe:'Anticolinérgico',acao:'Bloqueia receptores muscarínicos, inibindo o nervo vago e aumentando FC.',ef:'Taquicardia, retenção urinária, boca seca',via:'IV, IM, ETT'},
+  {med:'Heparina',classe:'Anticoagulante',acao:'Potencializa antitrombina III, inibindo fatores de coagulação (Xa e IIa).',ef:'Sangramento, trombocitopenia induzida (HIT)',via:'IV, SC'},
+  {med:'Varfarina (Warfarina)',classe:'Anticoagulante oral',acao:'Inibe vitamina K epóxido redutase, reduzindo fatores II, VII, IX e X.',ef:'Sangramento, interações medicamentosas múltiplas',via:'VO'},
+];
+
+// ===== DADOS: TERMOS POR SISTEMA =====
+const TERMOS_SISTEMAS=[
+  {sistema:'🫀 Sistema Circulatório',cor:'#dc2626',termos:[
+    {t:'Taquicardia',d:'FC acima de 100 bpm em adultos'},
+    {t:'Bradicardia',d:'FC abaixo de 60 bpm em adultos'},
+    {t:'Arritmia',d:'Irregularidade no ritmo cardíaco'},
+    {t:'Hipertensão',d:'PA sistólica ≥ 140 mmHg e/ou diastólica ≥ 90 mmHg'},
+    {t:'Hipotensão',d:'PA sistólica < 90 mmHg'},
+    {t:'Isquemia',d:'Redução do fluxo sanguíneo a um tecido'},
+    {t:'Infarto',d:'Necrose tecidual por isquemia prolongada'},
+    {t:'Êmbolo',d:'Material sólido, líquido ou gasoso que obstrui um vaso'},
+    {t:'Trombo',d:'Coágulo formado dentro de um vaso sanguíneo'},
+    {t:'Aterosclerose',d:'Depósito de placas lipídicas na parede arterial'},
+    {t:'Edema',d:'Acúmulo anormal de líquido nos tecidos'},
+    {t:'Cianose',d:'Coloração azulada da pele por baixa oxigenação'},
+  ]},
+  {sistema:'🫁 Sistema Respiratório',cor:'#2563eb',termos:[
+    {t:'Taquipneia',d:'FR > 20 irpm em adultos'},
+    {t:'Bradipneia',d:'FR < 12 irpm em adultos'},
+    {t:'Apneia',d:'Parada da respiração'},
+    {t:'Dispneia',d:'Dificuldade ou desconforto ao respirar'},
+    {t:'Ortopneia',d:'Dispneia ao deitar — melhora sentado'},
+    {t:'Crepitação',d:'Ruído pulmonar tipo "velcro" na ausculta — sinal de líquido'},
+    {t:'Sibilância',d:'Som agudo na expiração — broncoespasmo'},
+    {t:'Hemoptise',d:'Expectoração de sangue vivo pela boca'},
+    {t:'Pneumonia',d:'Infecção do parênquima pulmonar'},
+    {t:'Atelectasia',d:'Colapso de alvéolos pulmonares'},
+    {t:'Hipóxia',d:'Baixo nível de oxigênio nos tecidos'},
+    {t:'Hipercapnia',d:'Excesso de CO₂ no sangue'},
+  ]},
+  {sistema:'🧠 Sistema Nervoso',cor:'#7c3aed',termos:[
+    {t:'Consciência',d:'Estado de alerta e percepção do ambiente'},
+    {t:'Torpor',d:'Estado de sonolência profunda com resposta lenta'},
+    {t:'Coma',d:'Estado de inconsciência sem resposta a estímulos'},
+    {t:'Convulsão',d:'Atividade elétrica anormal e excessiva no cérebro'},
+    {t:'Afasia',d:'Perda ou alteração da linguagem por lesão cerebral'},
+    {t:'Hemiplegia',d:'Paralisia de um lado do corpo'},
+    {t:'Parestesia',d:'Sensação anormal — formigamento, dormência'},
+    {t:'Meningismo',d:'Irritação meníngea — rigidez de nuca'},
+    {t:'Anisocoria',d:'Pupilas com tamanhos diferentes'},
+    {t:'Midríase',d:'Dilatação das pupilas'},
+    {t:'Miose',d:'Contração das pupilas'},
+    {t:'AVC',d:'Acidente Vascular Cerebral — isquêmico ou hemorrágico'},
+  ]},
+  {sistema:'🦴 Sistema Músculo-Esquelético',cor:'#f59e0b',termos:[
+    {t:'Fratura',d:'Ruptura total ou parcial de um osso'},
+    {t:'Luxação',d:'Deslocamento de um osso da articulação'},
+    {t:'Entorse',d:'Lesão de ligamentos por movimento forçado'},
+    {t:'Contusão',d:'Lesão por impacto sem ruptura da pele'},
+    {t:'Osteoporose',d:'Redução da densidade óssea'},
+    {t:'Artrite',d:'Inflamação de articulações'},
+    {t:'Atrofia muscular',d:'Redução do volume muscular por desuso ou doença'},
+    {t:'Contratura',d:'Encurtamento permanente de músculo ou tendão'},
+    {t:'Crepitação óssea',d:'Sensação/som de ossos raspando'},
+    {t:'Rabdomiólise',d:'Destruição muscular com liberação de mioglobina'},
+  ]},
+  {sistema:'🔬 Sistema Imunológico',cor:'#059669',termos:[
+    {t:'Anafilaxia',d:'Reação alérgica sistêmica grave e potencialmente fatal'},
+    {t:'Urticária',d:'Lesões cutâneas elevadas e pruriginosas'},
+    {t:'Angioedema',d:'Edema profundo da pele e mucosas'},
+    {t:'Sepse',d:'Resposta inflamatória sistêmica à infecção'},
+    {t:'Choque séptico',d:'Sepse com hipotensão refratária'},
+    {t:'Imunossupressão',d:'Redução da resposta imunológica'},
+    {t:'Anticorpo',d:'Proteína produzida contra antígenos específicos'},
+    {t:'Antígeno',d:'Substância que provoca resposta imune'},
+    {t:'Linfadenopatia',d:'Aumento dos linfonodos'},
+    {t:'Febre',d:'Temperatura corporal > 37,8°C — resposta imune'},
+  ]},
+  {sistema:'🧪 Sistema Endócrino',cor:'#d97706',termos:[
+    {t:'Hipoglicemia',d:'Glicose sanguínea < 70 mg/dL'},
+    {t:'Hiperglicemia',d:'Glicose sanguínea > 126 mg/dL (jejum)'},
+    {t:'Cetoacidose',d:'Complicação do DM1 com acidose e cetonas elevadas'},
+    {t:'Hipotireoidismo',d:'Deficiência de hormônios tireoidianos'},
+    {t:'Hipertireoidismo',d:'Excesso de hormônios tireoidianos'},
+    {t:'Diabetes insipidus',d:'Deficiência de ADH — urina muito diluída'},
+    {t:'SIADH',d:'Secreção inapropriada de ADH — retenção de água'},
+    {t:'Crise adrenal',d:'Insuficiência adrenal aguda — emergência'},
+  ]},
+  {sistema:'🚺 Sistema Reprodutor Feminino',cor:'#ec4899',termos:[
+    {t:'Menorragia',d:'Menstruação excessiva em quantidade ou duração'},
+    {t:'Dismenorreia',d:'Cólica menstrual dolorosa'},
+    {t:'Amenorreia',d:'Ausência de menstruação'},
+    {t:'Leucorreia',d:'Corrimento vaginal'},
+    {t:'Mastite',d:'Inflamação da mama, comum na amamentação'},
+    {t:'Eclâmpsia',d:'Convulsão na gestação por pré-eclâmpsia'},
+    {t:'Pré-eclâmpsia',d:'HAS + proteinúria na gestação'},
+    {t:'Endometriose',d:'Tecido endometrial fora do útero'},
+    {t:'Ovulação',d:'Liberação de óvulo pelo ovário'},
+    {t:'Puerpério',d:'Período pós-parto de 6 a 8 semanas'},
+  ]},
+  {sistema:'🚹 Sistema Reprodutor Masculino',cor:'#3b82f6',termos:[
+    {t:'Orquiepididimite',d:'Inflamação do testículo e epidídimo'},
+    {t:'Prostatite',d:'Inflamação da próstata'},
+    {t:'Hiperplasia prostática',d:'Aumento benigno da próstata'},
+    {t:'Disfunção erétil',d:'Incapacidade de manter ereção'},
+    {t:'Hematúria',d:'Presença de sangue na urina'},
+    {t:'Varicocele',d:'Dilatação das veias do testículo'},
+    {t:'Fimose',d:'Estreitamento do prepúcio'},
+    {t:'Priapismo',d:'Ereção prolongada e dolorosa — emergência'},
+  ]},
+  {sistema:'🚽 Sistema Digestivo',cor:'#92400e',termos:[
+    {t:'Disfagia',d:'Dificuldade de deglutição'},
+    {t:'Odinofagia',d:'Dor ao engolir'},
+    {t:'Náusea',d:'Sensação de enjoo'},
+    {t:'Hematemese',d:'Vômito com sangue'},
+    {t:'Melena',d:'Fezes negras com sangue digerido'},
+    {t:'Hematoquesia',d:'Sangue vivo nas fezes'},
+    {t:'Icterícia',d:'Coloração amarelada da pele e mucosas'},
+    {t:'Ascite',d:'Acúmulo de líquido no abdome'},
+    {t:'Hepatomegalia',d:'Aumento do fígado'},
+    {t:'Esplenomegalia',d:'Aumento do baço'},
+    {t:'Constipação',d:'Dificuldade ou infrequência de evacuação'},
+    {t:'Diarreia',d:'Fezes líquidas > 3x/dia'},
+  ]},
+  {sistema:'🚰 Sistema Urinário',cor:'#0891b2',termos:[
+    {t:'Oligúria',d:'Diurese < 400 mL/24h ou < 0,5 mL/kg/h'},
+    {t:'Anúria',d:'Diurese < 100 mL/24h'},
+    {t:'Poliúria',d:'Diurese > 2500 mL/24h'},
+    {t:'Disúria',d:'Dor ou ardência ao urinar'},
+    {t:'Hematúria',d:'Sangue na urina'},
+    {t:'Piúria',d:'Pus na urina'},
+    {t:'Proteinúria',d:'Proteína na urina — sinal de lesão renal'},
+    {t:'Insuficiência renal',d:'Redução da filtração glomerular'},
+    {t:'Uremia',d:'Acúmulo de ureia no sangue por falência renal'},
+    {t:'Cistite',d:'Infecção da bexiga'},
+    {t:'Pielonefrite',d:'Infecção do rim'},
+  ]},
+  {sistema:'🧴 Sistema Tegumentar',cor:'#ca8a04',termos:[
+    {t:'Eritema',d:'Vermelhidão da pele'},
+    {t:'Pápula',d:'Lesão sólida elevada < 1 cm'},
+    {t:'Vesícula',d:'Bolha pequena com líquido < 1 cm'},
+    {t:'Pústula',d:'Vesícula com conteúdo purulento'},
+    {t:'Escara',d:'Tecido necrótico preto/marrom numa ferida'},
+    {t:'Esfacelo',d:'Tecido amarelado/verde em processo de necrose'},
+    {t:'Granulação',d:'Tecido vermelho e úmido de cicatrização'},
+    {t:'Prurido',d:'Coceira'},
+    {t:'Petéquia',d:'Pequenas manchas vermelhas por sangramento'},
+    {t:'Equimose',d:'Hematoma — mancha arroxeada por sangramento'},
+    {t:'Turgor',d:'Elasticidade da pele — reduzido na desidratação'},
+  ]},
+];
+
+// ===== DADOS: PREFIXOS =====
+const PREFIXOS=[
+  {p:'a- / an-',sig:'Sem / ausência',emoji:'❌',ex:'Apneia (sem respiração), Anúria (sem urina)'},
+  {p:'brady-',sig:'Lento',emoji:'🐌',ex:'Bradicardia (coração lento), Bradipneia'},
+  {p:'tachy- / taqui-',sig:'Rápido',emoji:'⚡',ex:'Taquicardia, Taquipneia'},
+  {p:'hipo-',sig:'Abaixo do normal',emoji:'⬇️',ex:'Hipotensão, Hipoglicemia, Hipotermia'},
+  {p:'hiper-',sig:'Acima do normal',emoji:'⬆️',ex:'Hipertensão, Hiperglicemia, Hipertermia'},
+  {p:'hemo- / hema-',sig:'Sangue',emoji:'🩸',ex:'Hematoma, Hemoptise, Hemostasia'},
+  {p:'cardio-',sig:'Coração',emoji:'🫀',ex:'Cardiomegalia, Cardiopatia'},
+  {p:'pneumo- / pulmo-',sig:'Pulmão / ar',emoji:'🫁',ex:'Pneumonia, Pneumotórax'},
+  {p:'nefro-',sig:'Rim',emoji:'🫘',ex:'Nefrite, Nefrologia, Nefrectomia'},
+  {p:'hepato-',sig:'Fígado',emoji:'🫁',ex:'Hepatite, Hepatomegalia'},
+  {p:'gastro-',sig:'Estômago',emoji:'🫃',ex:'Gastrite, Gastrectomia'},
+  {p:'neuro-',sig:'Nervo / sistema nervoso',emoji:'🧠',ex:'Neurologia, Neuropatia'},
+  {p:'osteo-',sig:'Osso',emoji:'🦴',ex:'Osteoporose, Osteomielite'},
+  {p:'mio-',sig:'Músculo',emoji:'💪',ex:'Miopatia, Miocardite'},
+  {p:'dermo- / derm-',sig:'Pele',emoji:'🧴',ex:'Dermatite, Dermatologia'},
+  {p:'uro-',sig:'Urina / urinário',emoji:'🚰',ex:'Urologia, Uremia'},
+  {p:'poli-',sig:'Muito / vários',emoji:'➕',ex:'Poliúria, Polifagia, Polidipsia'},
+  {p:'oligo-',sig:'Pouco / escasso',emoji:'➖',ex:'Oligúria, Oligofrenia'},
+  {p:'dys- / dis-',sig:'Dificuldade / anormal',emoji:'⚠️',ex:'Dispneia, Disfagia, Disúria'},
+  {p:'endo-',sig:'Dentro',emoji:'🔍',ex:'Endoscopia, Endocardite'},
+  {p:'exo-',sig:'Fora',emoji:'🔭',ex:'Exoftalmia, Exocrina'},
+  {p:'micro-',sig:'Pequeno',emoji:'🔬',ex:'Microbiota, Microcefalia'},
+  {p:'macro-',sig:'Grande',emoji:'🔭',ex:'Macrossomia, Macrófago'},
+  {p:'anti-',sig:'Contra',emoji:'🛡️',ex:'Antibiótico, Antifúngico, Anticoagulante'},
+];
+
+// ===== DADOS: SUFIXOS =====
+const SUFIXOS=[
+  {p:'-ite',sig:'Inflamação',emoji:'🔥',ex:'Hepatite, Gastrite, Bronquite'},
+  {p:'-ose',sig:'Condição / doença degenerativa',emoji:'📉',ex:'Artrose, Tuberculose, Aterosclerose'},
+  {p:'-ectomia',sig:'Remoção cirúrgica',emoji:'✂️',ex:'Apendicectomia, Gastrectomia'},
+  {p:'-ostomia',sig:'Abertura cirúrgica',emoji:'🕳️',ex:'Colostomia, Traqueostomia'},
+  {p:'-otomia',sig:'Incisão / corte',emoji:'🔪',ex:'Traqueotomia, Laparotomia'},
+  {p:'-scopia',sig:'Visualização / exame',emoji:'👁️',ex:'Endoscopia, Colonoscopia'},
+  {p:'-grafia',sig:'Registro / imagem',emoji:'📷',ex:'Radiografia, Angiografia'},
+  {p:'-logia',sig:'Estudo / ciência',emoji:'📚',ex:'Cardiologia, Neurologia'},
+  {p:'-algia',sig:'Dor',emoji:'😣',ex:'Neuralgia, Mialgia, Cefaleia'},
+  {p:'-penia',sig:'Deficiência / redução',emoji:'⬇️',ex:'Leucopenia, Trombocitopenia'},
+  {p:'-emia',sig:'Sangue / condição sanguínea',emoji:'🩸',ex:'Anemia, Uremia, Septicemia'},
+  {p:'-uria',sig:'Urina / condição urinária',emoji:'💧',ex:'Hematúria, Proteinúria, Poliúria'},
+  {p:'-megalia',sig:'Aumento / crescimento',emoji:'📈',ex:'Hepatomegalia, Esplenomegalia'},
+  {p:'-plasty / -plastia',sig:'Reconstrução / reparação',emoji:'🔧',ex:'Rinoplastia, Artoplastia'},
+  {p:'-rragia',sig:'Hemorragia / sangramento',emoji:'🩸',ex:'Hemorragia, Menorragia'},
+  {p:'-fase',sig:'Fase / estágio',emoji:'🔄',ex:'Anáfase, Metáfase'},
+  {p:'-terapia',sig:'Tratamento',emoji:'💊',ex:'Quimioterapia, Fisioterapia'},
+  {p:'-patia',sig:'Doença / sofrimento',emoji:'🤒',ex:'Neuropatia, Cardiopatia'},
+  {p:'-plegia',sig:'Paralisia',emoji:'🚫',ex:'Hemiplegia, Tetraplegia'},
+  {p:'-paresia',sig:'Fraqueza / paralisia parcial',emoji:'😓',ex:'Hemiparesia, Paraparesia'},
+];
+
+// ===== DADOS: ABREVIAÇÕES =====
+const ABREVS=[
+  {s:'IM',d:'Intramuscular'},{s:'IV',d:'Intravenoso'},{s:'SC',d:'Subcutâneo'},{s:'ID',d:'Intradérmico'},
+  {s:'VO',d:'Via Oral'},{s:'SL',d:'Sublingual'},{s:'EV',d:'Endovenoso (= IV)'},{s:'IO',d:'Intraósseo'},
+  {s:'ETT',d:'Endotraqueal'},{s:'SNE',d:'Sonda Nasoenteral'},{s:'SNG',d:'Sonda Nasogástrica'},
+  {s:'SVD',d:'Sonda Vesical de Demora'},{s:'SVA',d:'Sonda Vesical de Alívio'},
+  {s:'SF',d:'Soro Fisiológico (NaCl 0,9%)'},{s:'SG',d:'Soro Glicosado'},{s:'RL',d:'Ringer Lactato'},
+  {s:'PA',d:'Pressão Arterial'},{s:'PAS',d:'Pressão Arterial Sistólica'},{s:'PAD',d:'Pressão Arterial Diastólica'},
+  {s:'FC',d:'Frequência Cardíaca'},{s:'FR',d:'Frequência Respiratória'},{s:'T°',d:'Temperatura'},
+  {s:'SpO₂',d:'Saturação de Oxigênio'},{s:'HGT',d:'Hemoglicoteste (Glicemia Capilar)'},
+  {s:'ECG',d:'Eletrocardiograma'},{s:'EEG',d:'Eletroencefalograma'},
+  {s:'PCR',d:'Parada Cardiorrespiratória (ou Proteína C-Reativa)'},{s:'RCP',d:'Ressuscitação Cardiopulmonar'},
+  {s:'BLS',d:'Suporte Básico de Vida'},{s:'ACLS',d:'Suporte Avançado de Vida'},
+  {s:'UTI',d:'Unidade de Terapia Intensiva'},{s:'UPA',d:'Unidade de Pronto Atendimento'},
+  {s:'PS',d:'Pronto Socorro'},{s:'CC',d:'Centro Cirúrgico'},{s:'CME',d:'Central de Material e Esterilização'},
+  {s:'NPO',d:'Nada Por Via Oral (em jejum)'},{s:'ATB',d:'Antibiótico'},
+  {s:'DM',d:'Diabetes Mellitus'},{s:'HAS',d:'Hipertensão Arterial Sistêmica'},
+  {s:'IAM',d:'Infarto Agudo do Miocárdio'},{s:'AVC',d:'Acidente Vascular Cerebral'},
+  {s:'DPOC',d:'Doença Pulmonar Obstrutiva Crônica'},{s:'IRC',d:'Insuficiência Renal Crônica'},
+  {s:'ICC',d:'Insuficiência Cardíaca Congestiva'},{s:'TEP',d:'Tromboembolismo Pulmonar'},
+  {s:'TVP',d:'Trombose Venosa Profunda'},{s:'ITU',d:'Infecção do Trato Urinário'},
+  {s:'IVAS',d:'Infecção de Vias Aéreas Superiores'},{s:'BIC',d:'Bomba de Infusão Contínua'},
+  {s:'MRSA',d:'Staphylococcus aureus resistente à meticilina'},{s:'PVPI',d:'Polivinilpirrolidona Iodada (Povidine)'},
+  {s:'EPI',d:'Equipamento de Proteção Individual'},{s:'CCIH',d:'Comissão de Controle de Infecção Hospitalar'},
+];
+
+// ===== DADOS: TUBOS =====
+const TUBOS=[
+  {nome:'Tampa Vermelha',cor:'#dc2626',bg:'#fef2f2',aditivo:'Sem aditivo — coagulação natural',exames:'Sorologias (HIV, Hepatite, VDRL), Bioquímica (quando centrifugado), Tipagem sanguínea',ordem:1},
+  {nome:'Tampa Amarela',cor:'#ca8a04',bg:'#fffbeb',aditivo:'Gel separador + ativador de coágulo',exames:'Bioquímica (glicose, ureia, creatinina, TGO, TGP), Hormônios, Sorologias',ordem:2},
+  {nome:'Tampa Azul',cor:'#2563eb',bg:'#eff6ff',aditivo:'Citrato de sódio 3,2% (anticoagulante)',exames:'Coagulação: TAP/INR, TTPA, Fibrinogênio, D-dímero',ordem:3},
+  {nome:'Tampa Verde',cor:'#16a34a',bg:'#f0fdf4',aditivo:'Heparina (anticoagulante)',exames:'Gasometria venosa, Cromossômicos, Dosagens urgentes',ordem:4},
+  {nome:'Tampa Roxa / Lilás',cor:'#7c3aed',bg:'#f5f3ff',aditivo:'EDTA (anticoagulante)',exames:'Hemograma completo, VHS, Tipagem sanguínea, Reticulócitos',ordem:5},
+  {nome:'Tampa Cinza',cor:'#6b7280',bg:'#f9fafb',aditivo:'Fluoreto de sódio + EDTA (antiglicolítico)',exames:'Glicemia de jejum, Teste de tolerância à glicose (GTT), Lactato',ordem:6},
+  {nome:'Tampa Preta',cor:'#1f2937',bg:'#f8fafc',aditivo:'Citrato de sódio tamponado',exames:'VHS (Velocidade de Hemossedimentação)',ordem:7},
+  {nome:'Frasco de Hemocultura',cor:'#9a3412',bg:'#fff7ed',aditivo:'Meio de cultura aeróbico/anaeróbico',exames:'Hemocultura — identificação de bactérias/fungos no sangue',ordem:0},
+];
+
+// ===== DADOS: SANGUE =====
+const SANGUE={
+  'A+': {doa:['A+','AB+'],recebe:['A+','A-','O+','O-']},
+  'A-': {doa:['A+','A-','AB+','AB-'],recebe:['A-','O-']},
+  'B+': {doa:['B+','AB+'],recebe:['B+','B-','O+','O-']},
+  'B-': {doa:['B+','B-','AB+','AB-'],recebe:['B-','O-']},
+  'AB+': {doa:['AB+'],recebe:['A+','A-','B+','B-','AB+','AB-','O+','O-']},
+  'AB-': {doa:['AB+','AB-'],recebe:['A-','B-','AB-','O-']},
+  'O+': {doa:['A+','B+','AB+','O+'],recebe:['O+','O-']},
+  'O-': {doa:['A+','A-','B+','B-','AB+','AB-','O+','O-'],recebe:['O-']},
+};
+
+// ===== DADOS: 6 METAS =====
+const METAS=[
+  {n:1,titulo:'Identificar corretamente o paciente',cor:'#dc2626',bg:'#fef2f2',
+   body:'Usar no mínimo 2 identificadores (nome completo + data de nascimento). Conferir pulseira de identificação antes de qualquer procedimento, medicação ou coleta.'},
+  {n:2,titulo:'Melhorar a comunicação entre profissionais',cor:'#ea580c',bg:'#fff7ed',
+   body:'Comunicação verbal de ordens médicas deve ser repetida pelo receptor (read-back). Usar técnica SBAR: Situação, Background, Avaliação, Recomendação.'},
+  {n:3,titulo:'Melhorar a segurança na prescrição de medicamentos',cor:'#ca8a04',bg:'#fffbeb',
+   body:'Atenção especial a medicamentos de alta vigilância (AV). Padronizar abreviações. Conferir os 9 certos antes de qualquer administração.'},
+  {n:4,titulo:'Cirurgia segura',cor:'#16a34a',bg:'#f0fdf4',
+   body:'Aplicar checklist da OMS: Sign In, Time Out e Sign Out. Marcar o local cirúrgico. Prevenir infecção do sítio cirúrgico.'},
+  {n:5,titulo:'Reduzir risco de infecções',cor:'#2563eb',bg:'#eff6ff',
+   body:'Higienização das mãos nos 5 momentos. Usar técnica asséptica em procedimentos invasivos. Bundles de prevenção de IRAS.'},
+  {n:6,titulo:'Reduzir o risco de quedas',cor:'#7c3aed',bg:'#f5f3ff',
+   body:'Aplicar Escala de MORSE a cada internação. Implementar medidas preventivas conforme risco. Orientar paciente e família. Usar grades da cama e campainha.'},
+];
+
+// ===== DADOS: 9 CERTOS =====
+const CERTOS=[
+  {n:1,emoji:'👤',titulo:'Paciente certo',desc:'Confirmar identidade com nome completo + data de nascimento. Verificar pulseira de identificação.',cor:'#dc2626'},
+  {n:2,emoji:'💊',titulo:'Medicamento certo',desc:'Conferir o nome do medicamento na prescrição e no rótulo. Atenção a medicamentos parecidos (LASA).',cor:'#ea580c'},
+  {n:3,emoji:'💉',titulo:'Dose certa',desc:'Calcular e confirmar a dose prescrita. Checar unidade de medida (mg, mcg, UI, mEq).',cor:'#d97706'},
+  {n:4,emoji:'🛣️',titulo:'Via certa',desc:'Confirmar a via de administração (IV, IM, SC, VO). Verificar compatibilidade da via com o medicamento.',cor:'#ca8a04'},
+  {n:5,emoji:'⏰',titulo:'Horário certo',desc:'Administrar no horário prescrito. Respeitar intervalos e horários específicos (jejum, refeição).',cor:'#16a34a'},
+  {n:6,emoji:'📅',titulo:'Validade certa',desc:'Verificar data de validade do medicamento e da solução. Observar aspecto visual (cor, precipitado).',cor:'#0891b2'},
+  {n:7,emoji:'📝',titulo:'Registro certo',desc:'Registrar imediatamente após a administração. Anotar horário, dose, via e intercorrências.',cor:'#2563eb'},
+  {n:8,emoji:'🧠',titulo:'Ação certa',desc:'Conhecer a ação farmacológica, efeitos colaterais e antídoto do medicamento a ser administrado.',cor:'#7c3aed'},
+  {n:9,emoji:'🧪',titulo:'Forma certa',desc:'Verificar apresentação farmacêutica (comprimido, ampola, suspensão). Preparar e diluir conforme protocolo.',cor:'#db2777'},
+];
+
+// ===== DADOS: VACINAS =====
+const VACINAS=[
+  {fase:'🍼 Ao Nascer',cor:'#2563eb',bg:'#eff6ff',vacs:[
+    {n:'BCG',info:'1 dose. Via: ID. Local: região deltoide direita. Protege contra tuberculose grave.'},
+    {n:'Hepatite B',info:'1 dose nas primeiras 24h. Via: IM. Deltóide ou vasto lateral da coxa.'},
+  ]},
+  {fase:'👶 2 Meses',cor:'#7c3aed',bg:'#f5f3ff',vacs:[
+    {n:'Pentavalente (DTP+Hib+HepB)',info:'1ª dose. Via: IM. Vasto lateral da coxa. Protege contra difteria, tétano, coqueluche, Hib e hepatite B.'},
+    {n:'VIP (Poliomielite inativada)',info:'1ª dose. Via: IM. Vasto lateral da coxa.'},
+    {n:'Pneumocócica 10V',info:'1ª dose. Via: IM. Vasto lateral da coxa.'},
+    {n:'Rotavírus Humano (VORH)',info:'1ª dose. Via: VO. Dose máxima de 2 mL. Não repetir se regurgitar.'},
+  ]},
+  {fase:'👶 3 Meses',cor:'#059669',bg:'#f0fdf4',vacs:[
+    {n:'Meningocócica C (conjugada)',info:'1ª dose. Via: IM. Vasto lateral da coxa.'},
+  ]},
+  {fase:'👶 4 Meses',cor:'#ca8a04',bg:'#fffbeb',vacs:[
+    {n:'Pentavalente (DTP+Hib+HepB)',info:'2ª dose. Via: IM.'},
+    {n:'VIP (Poliomielite inativada)',info:'2ª dose. Via: IM.'},
+    {n:'Pneumocócica 10V',info:'2ª dose. Via: IM.'},
+    {n:'Rotavírus Humano (VORH)',info:'2ª dose. Via: VO. Última dose (máx 3 meses e 15 dias).'},
+  ]},
+  {fase:'👶 5 Meses',cor:'#dc2626',bg:'#fef2f2',vacs:[
+    {n:'Meningocócica C (conjugada)',info:'2ª dose. Via: IM.'},
+  ]},
+  {fase:'👶 6 Meses',cor:'#0891b2',bg:'#f0f9ff',vacs:[
+    {n:'Pentavalente (DTP+Hib+HepB)',info:'3ª dose. Via: IM.'},
+    {n:'VIP (Poliomielite inativada)',info:'3ª dose. Via: IM.'},
+    {n:'Influenza',info:'1ª dose. Via: IM. Anual. Crianças até 8 anos recebem 2 doses na 1ª vez.'},
+  ]},
+  {fase:'🧒 9 Meses',cor:'#7c3aed',bg:'#f5f3ff',vacs:[
+    {n:'Febre Amarela',info:'1ª dose. Via: SC. Deltóide. Contraindicada em imunossuprimidos.'},
+  ]},
+  {fase:'🧒 12 Meses',cor:'#16a34a',bg:'#f0fdf4',vacs:[
+    {n:'Pneumocócica 10V (reforço)',info:'Reforço. Via: IM.'},
+    {n:'Meningocócica C (reforço)',info:'Reforço. Via: IM.'},
+    {n:'Tríplice Viral (SCR)',info:'1ª dose. Via: SC. Protege contra sarampo, caxumba e rubéola.'},
+    {n:'Hepatite A',info:'Dose única. Via: IM.'},
+  ]},
+  {fase:'🧒 15 Meses',cor:'#ea580c',bg:'#fff7ed',vacs:[
+    {n:'DTP (reforço)',info:'1º reforço. Via: IM.'},
+    {n:'VOP (Poliomielite oral)',info:'1º reforço. Via: VO.'},
+    {n:'Tríplice Viral (SCR)',info:'2ª dose. Via: SC.'},
+    {n:'Varicela',info:'Dose única. Via: SC.'},
+  ]},
+  {fase:'🧒 4 Anos',cor:'#d97706',bg:'#fffbeb',vacs:[
+    {n:'DTP (reforço)',info:'2º reforço. Via: IM.'},
+    {n:'VOP (Poliomielite oral)',info:'2º reforço. Via: VO.'},
+    {n:'Febre Amarela (reforço)',info:'Reforço único. Via: SC.'},
+  ]},
+  {fase:'🧑 9 a 14 anos',cor:'#db2777',bg:'#fdf2f8',vacs:[
+    {n:'HPV Quadrivalente',info:'2 doses (0 e 6 meses). Via: IM. Meninas 9-14 anos e meninos 11-14 anos.'},
+    {n:'Meningocócica ACWY',info:'Dose única. Via: IM.'},
+  ]},
+  {fase:'👩 Gestante',cor:'#7c3aed',bg:'#f5f3ff',vacs:[
+    {n:'dTpa (acelular)',info:'1 dose a partir da 20ª semana. Via: IM. Em cada gestação.'},
+    {n:'Hepatite B',info:'3 doses se não vacinada (0, 1 e 6 meses). Via: IM.'},
+    {n:'Influenza',info:'1 dose anual em qualquer trimestre. Via: IM.'},
+  ]},
+  {fase:'👴 Idoso (60+)',cor:'#ca8a04',bg:'#fffbeb',vacs:[
+    {n:'Influenza',info:'1 dose anual. Via: IM. Campanha anual.'},
+    {n:'Pneumocócica 23V',info:'Dose única. Via: IM ou SC. Reforço após 5 anos em grupos de risco.'},
+    {n:'dT (dupla adulto)',info:'Reforço a cada 10 anos. Via: IM.'},
+    {n:'Herpes Zóster',info:'Dose única (70+ anos). Via: SC.'},
+  ]},
+];
+
+// ===== DADOS: SINAIS VITAIS =====
+const SV_DATA={
+  adulto:[
+    {p:'Temperatura',v:'36,0 – 37,5°C'},
+    {p:'PA Sistólica',v:'< 120 mmHg (normal)'},
+    {p:'PA Diastólica',v:'< 80 mmHg (normal)'},
+    {p:'Frequência Cardíaca',v:'60 – 100 bpm'},
+    {p:'Frequência Respiratória',v:'12 – 20 irpm'},
+    {p:'SpO₂',v:'95 – 100%'},
+    {p:'Glicemia jejum',v:'70 – 99 mg/dL'},
+    {p:'Dor (EVA)',v:'0 = sem dor'},
+  ],
+  infantil:[
+    {p:'Temperatura',v:'36,0 – 37,5°C'},
+    {p:'PA (1-3 anos)',v:'80-100 / 50-70 mmHg'},
+    {p:'PA (4-5 anos)',v:'90-110 / 60-75 mmHg'},
+    {p:'PA (6-9 anos)',v:'95-110 / 60-75 mmHg'},
+    {p:'FC RN (0-1 mês)',v:'120 – 160 bpm'},
+    {p:'FC Lactente (1-12m)',v:'100 – 160 bpm'},
+    {p:'FC 1-3 anos',v:'90 – 150 bpm'},
+    {p:'FC 4-5 anos',v:'80 – 120 bpm'},
+    {p:'FC 6-10 anos',v:'70 – 110 bpm'},
+    {p:'FR RN (0-1 mês)',v:'30 – 60 irpm'},
+    {p:'FR Lactente (1-12m)',v:'25 – 40 irpm'},
+    {p:'FR 1-3 anos',v:'20 – 30 irpm'},
+    {p:'FR 4-10 anos',v:'15 – 25 irpm'},
+    {p:'SpO₂',v:'95 – 100%'},
+  ],
+  idoso:[
+    {p:'Temperatura',v:'35,8 – 37,2°C (mais baixa)'},
+    {p:'PA Sistólica',v:'< 140 mmHg (ideal)'},
+    {p:'PA Diastólica',v:'< 90 mmHg (ideal)'},
+    {p:'Frequência Cardíaca',v:'60 – 100 bpm'},
+    {p:'Frequência Respiratória',v:'12 – 20 irpm'},
+    {p:'SpO₂',v:'94 – 98% (pode ser menor)'},
+    {p:'Glicemia jejum',v:'70 – 110 mg/dL'},
+    {p:'⚠️ Atenção',v:'Febre pode ser ausente mesmo com infecção'},
+  ],
+  gestante:[
+    {p:'Temperatura',v:'36,0 – 37,5°C'},
+    {p:'PA Normal',v:'< 140/90 mmHg'},
+    {p:'PA Pré-eclâmpsia',v:'≥ 140/90 mmHg'},
+    {p:'Frequência Cardíaca',v:'70 – 110 bpm (aumenta ~10-15 bpm)'},
+    {p:'Frequência Respiratória',v:'14 – 20 irpm'},
+    {p:'SpO₂',v:'95 – 100%'},
+    {p:'Glicemia jejum',v:'< 92 mg/dL (DMG)'},
+    {p:'⚠️ Atenção',v:'PA deve ser aferida sentada após 5 min de repouso'},
+  ],
+};
+
+// ===== RENDER FUNÇÕES =====
+function iniciarApp(){
+  renderInjecoes();renderFarmacos();renderTermos();
+  renderPrefixos();renderSufixos();renderAbrevs();
+  renderTubos();renderSangue();renderMetas();
+  renderCertos();renderVacinas();renderSV();
+  renderFeridas();renderPat();
+  const rec=localStorage.getItem('ef_quiz_recorde');
+  if(rec&&document.getElementById('quiz-recorde'))document.getElementById('quiz-recorde').textContent='🏆 Recorde: '+rec+'%';
+}
+
+function renderInjecoes(){
+  document.getElementById('inj-lista').innerHTML=INJECOES.map((inj,i)=>`
+    <div class="inj-card">
+      <div class="inj-header" onclick="toggleInj(${i})" style="border-left:4px solid ${inj.cor}">
+        <div>
+          <div class="inj-titulo">${inj.emoji} ${inj.nome}</div>
+          <div style="font-size:11px;color:var(--soft);font-weight:600;margin-top:2px">${inj.obs}</div>
+        </div>
+        <span style="font-size:11px;color:var(--soft);transition:transform .25s" id="inj-arr-${i}">▼</span>
+      </div>
+      <div class="inj-body" id="inj-body-${i}">
+        ${inj.passos.map((s,n)=>`<div class="inj-step"><div class="inj-num" style="background:${inj.cor}">${n+1}</div><div class="inj-txt">${s}</div></div>`).join('')}
+      </div>
+    </div>`).join('');
+}
+function toggleInj(i){
+  const b=document.getElementById('inj-body-'+i),a=document.getElementById('inj-arr-'+i);
+  const o=b.classList.toggle('open');a.style.transform=o?'rotate(180deg)':'';
+}
+
+function renderFarmacos(filtro=''){
+  const lista=filtro?FARMACOS.filter(f=>f.med.toLowerCase().includes(filtro.toLowerCase())||f.classe.toLowerCase().includes(filtro.toLowerCase())):FARMACOS;
+  document.getElementById('farm-lista').innerHTML=lista.length?lista.map(f=>`
+    <div class="farm-item">
+      <div class="farm-med">${f.med}</div>
+      <div class="farm-classe">${f.classe}</div>
+      <div class="farm-acao"><strong>Ação:</strong> ${f.acao}</div>
+      <div style="font-size:12px;margin-top:4px;font-weight:600"><span style="color:#dc2626">⚠️ EA:</span> ${f.ef}</div>
+      <div style="margin-top:5px"><span class="badge bdg-b">💉 ${f.via}</span></div>
+    </div>`).join(''):'<div style="text-align:center;padding:28px;color:var(--soft);font-weight:700">Nenhum resultado</div>';
+}
+function filtrarFarm(){renderFarmacos(document.getElementById('farm-busca').value);}
+
+function renderTermos(filtro=''){
+  const c=document.getElementById('termos-lista');
+  let html='';
+  TERMOS_SISTEMAS.forEach(s=>{
+    const itens=filtro?s.termos.filter(t=>t.t.toLowerCase().includes(filtro.toLowerCase())||t.d.toLowerCase().includes(filtro.toLowerCase())):s.termos;
+    if(!itens.length)return;
+    const id='ts-'+s.sistema.replace(/\W/g,'');
+    html+=`<div class="acc">
+      <div class="acc-h" onclick="toggleAcc('${id}')" style="border-left:3px solid ${s.cor}">
+        <span>${s.sistema}</span>
+        <div style="display:flex;align-items:center;gap:8px">
+          <span style="font-size:11px;font-weight:700;color:var(--soft)">${itens.length} termos</span>
+          <span class="acc-arr" id="arr-${id}">▼</span>
+        </div>
+      </div>
+      <div class="acc-b" id="${id}">
+        ${itens.map(t=>`<div style="padding:8px 0;border-bottom:1px solid #f1f5f9">
+          <div style="font-size:13px;font-weight:800;color:${s.cor}">${t.t}</div>
+          <div style="font-size:12px;color:var(--soft);font-weight:600;margin-top:2px">${t.d}</div>
+        </div>`).join('')}
+      </div>
+    </div>`;
+  });
+  c.innerHTML=html||'<div style="text-align:center;padding:28px;color:var(--soft);font-weight:700">Nenhum resultado</div>';
+}
+function filtrarTermos(){renderTermos(document.getElementById('termo-busca').value);}
+
+let prefTab='pre';
+function irPrefTab(t,btn){
+  prefTab=t;
+  document.querySelectorAll('.sv-tab').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById('pre-lista').style.display=t==='pre'?'block':'none';
+  document.getElementById('suf-lista').style.display=t==='suf'?'block':'none';
+  document.getElementById('pref-busca').value='';
+  filtrarPref();
+}
+
+function renderPrefixos(filtro=''){
+  const lista=filtro?PREFIXOS.filter(p=>p.p.toLowerCase().includes(filtro.toLowerCase())||p.sig.toLowerCase().includes(filtro.toLowerCase())):PREFIXOS;
+  document.getElementById('pre-lista').innerHTML=lista.map(p=>`
+    <div class="pre-item">
+      <div class="pre-emoji">${p.emoji}</div>
+      <div class="pre-body">
+        <div class="pre-termo">${p.p}</div>
+        <div class="pre-sig">${p.sig}</div>
+        <div class="pre-ex">Ex: ${p.ex}</div>
+      </div>
+    </div>`).join('');
+}
+
+function renderSufixos(filtro=''){
+  const lista=filtro?SUFIXOS.filter(p=>p.p.toLowerCase().includes(filtro.toLowerCase())||p.sig.toLowerCase().includes(filtro.toLowerCase())):SUFIXOS;
+  document.getElementById('suf-lista').innerHTML=lista.map(p=>`
+    <div class="pre-item">
+      <div class="pre-emoji">${p.emoji}</div>
+      <div class="pre-body">
+        <div class="pre-termo">${p.p}</div>
+        <div class="pre-sig">${p.sig}</div>
+        <div class="pre-ex">Ex: ${p.ex}</div>
+      </div>
+    </div>`).join('');
+}
+
+function filtrarPref(){
+  const v=document.getElementById('pref-busca').value;
+  if(prefTab==='pre')renderPrefixos(v);else renderSufixos(v);
+}
+
+function renderAbrevs(filtro=''){
+  const lista=filtro?ABREVS.filter(a=>a.s.toLowerCase().includes(filtro.toLowerCase())||a.d.toLowerCase().includes(filtro.toLowerCase())):ABREVS;
+  document.getElementById('abrev-lista').innerHTML=lista.map(a=>`
+    <div class="abrev-item">
+      <div class="abrev-sig">${a.s}</div>
+      <div class="abrev-desc">${a.d}</div>
+    </div>`).join('');
+}
+function filtrarAbrev(){renderAbrevs(document.getElementById('abrev-busca').value);}
+
+function renderTubos(){
+  const sorted=[...TUBOS].sort((a,b)=>a.ordem-b.ordem);
+  document.getElementById('tubos-lista').innerHTML=sorted.map((t,i)=>`
+    <div class="tubo-card" style="background:${t.bg};border-color:${t.cor}">
+      <div class="tubo-circulo" style="background:${t.cor};color:#fff">${i===0?'🩸':'💉'}</div>
+      <div class="tubo-body">
+        <div class="tubo-nome" style="color:${t.cor}">${t.nome}</div>
+        <div class="tubo-adit" style="color:${t.cor}">Aditivo: ${t.aditivo}</div>
+        <div class="tubo-exames">${t.exames}</div>
+      </div>
+    </div>`).join('');
+}
+
+function renderSangue(){
+  const tipos=Object.keys(SANGUE);
+  document.getElementById('blood-btns').innerHTML=tipos.map(t=>`
+    <button class="blood-btn" onclick="selSangue('${t}',this)">${t}</button>`).join('');
+}
+function selSangue(tipo,btn){
+  document.querySelectorAll('.blood-btn').forEach(b=>b.classList.remove('sel'));
+  btn.classList.add('sel');
+  const d=SANGUE[tipo];
+  document.getElementById('blood-result').innerHTML=`
+    <div style="background:var(--pp);border:1.5px solid var(--pl);border-radius:13px;padding:14px">
+      <div style="font-size:22px;font-weight:900;color:var(--p);text-align:center;margin-bottom:12px">${tipo}</div>
+      <div style="margin-bottom:10px">
+        <div style="font-size:11px;font-weight:800;color:var(--soft);letter-spacing:1px;text-transform:uppercase;margin-bottom:6px">✅ Pode receber de:</div>
+        <div style="display:flex;flex-wrap:wrap;gap:6px">${d.recebe.map(t=>`<span style="background:#f0fdf4;border:1.5px solid #86efac;border-radius:20px;padding:4px 12px;font-size:13px;font-weight:800;color:#15803d">${t}</span>`).join('')}</div>
+      </div>
+      <div>
+        <div style="font-size:11px;font-weight:800;color:var(--soft);letter-spacing:1px;text-transform:uppercase;margin-bottom:6px">❤️ Pode doar para:</div>
+        <div style="display:flex;flex-wrap:wrap;gap:6px">${d.doa.map(t=>`<span style="background:#fef2f2;border:1.5px solid #fca5a5;border-radius:20px;padding:4px 12px;font-size:13px;font-weight:800;color:#dc2626">${t}</span>`).join('')}</div>
+      </div>
+      ${tipo==='O-'?'<div style="margin-top:10px;padding:8px;background:#fffbeb;border-radius:9px;font-size:12px;font-weight:700;color:#92400e">⭐ Doador universal — pode doar para qualquer tipo sanguíneo!</div>':''}
+      ${tipo==='AB+'?'<div style="margin-top:10px;padding:8px;background:#fffbeb;border-radius:9px;font-size:12px;font-weight:700;color:#92400e">⭐ Receptor universal — pode receber de qualquer tipo sanguíneo!</div>':''}
+    </div>`;
+}
+
+function renderMetas(){
+  document.getElementById('metas-lista').innerHTML=METAS.map(m=>`
+    <div class="meta-card" style="background:${m.bg};border-color:${m.cor}">
+      <div class="meta-num" style="color:${m.cor}">Meta ${m.n}</div>
+      <div class="meta-titulo" style="color:${m.cor}">${m.titulo}</div>
+      <div class="meta-body">${m.body}</div>
+    </div>`).join('');
+}
+
+function renderCertos(){
+  document.getElementById('certos-lista').innerHTML=CERTOS.map(c=>`
+    <div style="display:flex;gap:12px;align-items:flex-start;padding:12px;background:#fff;border-radius:13px;margin-bottom:8px;border:1.5px solid #f1f5f9;box-shadow:0 1px 4px rgba(0,0,0,.04)">
+      <div style="width:40px;height:40px;border-radius:12px;background:${c.cor}18;display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0">${c.emoji}</div>
+      <div>
+        <div style="font-size:13px;font-weight:900;color:${c.cor}">${c.n}° Certo — ${c.titulo}</div>
+        <div style="font-size:12px;color:var(--soft);font-weight:600;margin-top:3px;line-height:1.5">${c.desc}</div>
+      </div>
+    </div>`).join('');
+}
+
+function renderVacinas(){
+  document.getElementById('vacinas-lista').innerHTML=VACINAS.map((f,i)=>`
+    <div class="vac-fase">
+      <div class="vac-fase-h" onclick="toggleVac(${i})" style="background:${f.bg};color:${f.cor}">
+        <span>${f.fase}</span>
+        <span style="font-size:11px;opacity:.7">${f.vacs.length} vacina${f.vacs.length>1?'s':''} ▼</span>
+      </div>
+      <div class="vac-fase-b" id="vac-${i}">
+        ${f.vacs.map(v=>`<div class="vac-item">
+          <div class="vac-nome" style="color:${f.cor}">${v.n}</div>
+          <div class="vac-info">${v.info}</div>
+        </div>`).join('')}
+      </div>
+    </div>`).join('');
+}
+function toggleVac(i){document.getElementById('vac-'+i).classList.toggle('open');}
+
+function renderSV(){
+  const tabs=['adulto','infantil','idoso','gestante'];
+  document.getElementById('sv-panels').innerHTML=tabs.map((t,i)=>`
+    <div class="sv-panel ${i===0?'active':''}" id="svp-${t}">
+      <div class="card">
+        ${SV_DATA[t].map(r=>`<div class="sv-row"><span class="sv-param">${r.p}</span><span class="sv-val">${r.v}</span></div>`).join('')}
+      </div>
+    </div>`).join('');
+}
+function irSV(id,btn){
+  document.querySelectorAll('.sv-panel').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.sv-tab').forEach(b=>b.classList.remove('active'));
+  document.getElementById('svp-'+id).classList.add('active');
+  btn.classList.add('active');
+}
+
+// ===== DADOS: FERIDAS =====
+const TECIDOS=[
+  {nome:'Granulação',emoji:'🔴',cor:'#dc2626',bg:'#fef2f2',desc:'Tecido vermelho, úmido, granular. Sinal de cicatrização ativa. Bem vascularizado.',cobertura:'Hidrocoloide, espuma, alginato. Manter úmido sem macerar.'},
+  {nome:'Epitelização',emoji:'🩷',cor:'#db2777',bg:'#fdf2f8',desc:'Tecido rosa claro, liso, brilhante nas bordas. Fase final de cicatrização.',cobertura:'Hidrocoloide fino ou película. Proteger sem traumatizar.'},
+  {nome:'Esfacelo',emoji:'🟡',cor:'#ca8a04',bg:'#fffbeb',desc:'Tecido amarelo, branco ou cinza, úmido, mole. Tecido desvitalizado em dissolução.',cobertura:'Hidrogel, alginato, colagenase (enzimático). Precisa de desbridamento.'},
+  {nome:'Necrose Seca',emoji:'⬛',cor:'#1f2937',bg:'#f8fafc',desc:'Tecido preto, duro, ressecado. Tecido morto desidratado. Risco de infecção.',cobertura:'Hidratação com hidrogel para amolecer antes do desbridamento. Não remover escara calcanhear estável.'},
+  {nome:'Necrose Úmida',emoji:'🟤',cor:'#92400e',bg:'#fef3c7',desc:'Tecido escuro, amolecido, odor fétido. Alto risco de infecção sistêmica.',cobertura:'Desbridamento cirúrgico urgente. Alginato + compressa. Avisar equipe médica.'},
+  {nome:'Infecção',emoji:'🟠',cor:'#ea580c',bg:'#fff7ed',desc:'Exsudato purulento, odor, calor, rubor, dor e edema. Pode ter febre.',cobertura:'Carvão ativado com prata, prata nanocristalina, PVPI. Cultura de swab. Antibioticoterapia.'},
+];
+
+const COBERTURAS=[
+  {nome:'Hidrocoloide',ind:'Feridas com granulação, epitélio, exsudato leve a moderado',contra:'Feridas infectadas, necrose seca, exsudato excessivo',obs:'Troca a cada 3-7 dias ou quando saturar. Cria ambiente úmido ideal.'},
+  {nome:'Alginato de Cálcio',ind:'Feridas com exsudato moderado a intenso, cavidades, tunelizações',contra:'Feridas secas, sem exsudato',obs:'Absorve até 20x seu peso. Trocar quando saturar. Requere cobertura secundária.'},
+  {nome:'Espuma (Foam)',ind:'Feridas com exsudato moderado, úlceras de pressão, proteção',contra:'Feridas secas',obs:'Alta capacidade absortiva. Confortável. Pode permanecer até 7 dias.'},
+  {nome:'Hidrogel',ind:'Feridas secas, esfacelo, necrose para umedecer e facilitar desbridamento',contra:'Feridas infectadas, exsudato intenso',obs:'Reidrata o leito da ferida. Trocar a cada 1-3 dias.'},
+  {nome:'Prata Nanocristalina',ind:'Feridas infectadas ou em risco de infecção',contra:'Alergia à prata, gestantes, crianças < 3 meses',obs:'Liberação sustentada de prata iônica. Efeito bactericida amplo.'},
+  {nome:'Carvão Ativado',ind:'Feridas com odor intenso, exsudato abundante',contra:'Feridas secas, em cicatrização',obs:'Absorve bactérias e odores. Não cortar — perda da eficácia.'},
+  {nome:'Colagenase',ind:'Desbridamento enzimático de esfacelo e necrose',contra:'Feridas limpas em granulação, infectadas graves',obs:'Enzima proteolítica. Aplicar fina camada. Não usar junto com PVPI.'},
+  {nome:'Película Transparente',ind:'Feridas superficiais, proteção, fixação de cateteres, prevenção',contra:'Exsudato moderado/intenso, feridas profundas',obs:'Semipermeável. Mantém umidade. Permite visualização sem retirar.'},
+  {nome:'PVPI (Povidine)',ind:'Antissepsia de feridas agudas, contaminadas',contra:'Uso prolongado, gestantes, neonatos, alergia ao iodo, feridas crônicas',obs:'Citotóxico para tecido de granulação em uso prolongado. Usar com critério.'},
+  {nome:'SF 0,9% (Soro Fisiológico)',ind:'Limpeza de qualquer ferida antes da cobertura',contra:'Não é cobertura — é irrigação',obs:'Usar em jato de pressão (seringa 20mL + agulha 40x12). Temperatura ambiente.'},
+];
+
+const CLASSIF_FERIDAS=[
+  {tipo:'Por espessura',itens:[
+    {n:'Superficial',d:'Atinge apenas epiderme. Ex: abrasão, queimadura 1° grau'},
+    {n:'Espessura parcial',d:'Atinge derme parcialmente. Ex: úlcera estágio 2'},
+    {n:'Espessura total',d:'Destrói toda derme e pode atingir subcutâneo, músculo ou osso'},
+  ]},
+  {tipo:'Por mecanismo',itens:[
+    {n:'Cirúrgica',d:'Incisão intencional. Cicatrização por primeira intenção'},
+    {n:'Traumática',d:'Laceração, abrasão, avulsão por trauma'},
+    {n:'Por pressão',d:'Isquemia por pressão prolongada (úlcera por pressão/LP)'},
+    {n:'Vascular',d:'Insuficiência venosa ou arterial'},
+    {n:'Neuropática',d:'Perda de sensibilidade — pé diabético'},
+    {n:'Por queimadura',d:'Calor, frio, químico, elétrico, radiação'},
+  ]},
+  {tipo:'Por cicatrização',itens:[
+    {n:'1ª intenção',d:'Bordas aproximadas (sutura). Cicatrização rápida e com pouca cicatriz'},
+    {n:'2ª intenção',d:'Bordas abertas. Cicatrização por granulação (mais lenta)'},
+    {n:'3ª intenção',d:'Fechamento retardado após limpeza e tratamento de infecção'},
+  ]},
+];
+
+// ===== DADOS: PATOLOGIAS =====
+const PATOLOGIAS=[
+  {nome:'Diabetes Mellitus (DM)',emoji:'🍬',cor:'#ca8a04',bg:'#fffbeb',sinais:['Poliúria (muita urina)','Polidipsia (muita sede)','Polifagia (muita fome)','Perda de peso','Visão turva','Cicatrização lenta','Infecções frequentes'],conduta:['Monitorar glicemia capilar conforme prescrição','Administrar insulina ou hipoglicemiante oral prescrito','Verificar pés diariamente (úlceras neuropáticas)','Orientar dieta e hidratação','Alertar para sinais de hipo e hiperglicemia'],cuidados:['HGT em jejum e pós-prandial','Rodízio dos locais de insulina','Inspecionar extremidades','Cuidado com NPO — ajustar insulina'],complicacoes:'Hipoglicemia (<70 mg/dL), Cetoacidose, Pé diabético, Nefropatia, Retinopatia'},
+  {nome:'Hipertensão Arterial (HAS)',emoji:'💊',cor:'#dc2626',bg:'#fef2f2',sinais:['Cefaleia occipital','Tonturas','Zumbido','Visão turva','Palpitações','Maioria assintomática'],conduta:['Aferir PA em ambos os braços na 1ª avaliação','Administrar anti-hipertensivos prescritos','Reduzir sal, controlar peso','Monitorar PA antes e após medicamentos'],cuidados:['Auscultar sempre antes de administrar medicamento','PA acima de 180/120 mmHg = crise hipertensiva — acionar médico','Orientar sobre adesão ao tratamento'],complicacoes:'AVC, IAM, Insuficiência renal, Retinopatia, Aneurisma'},
+  {nome:'AVC — Acidente Vascular Cerebral',emoji:'🧠',cor:'#7c3aed',bg:'#f5f3ff',sinais:['FAST: Face (desvio facial)','Arm: fraqueza de membro','Speech: dificuldade de fala','Time: tempo é crucial','Cefaleia súbita intensa','Confusão, alteração de consciência'],conduta:['Acionar equipe médica imediatamente','Manter via aérea patente','Decúbito elevado 30°','Monitorar sinais neurológicos (Glasgow, pupilas)','Não oferecer nada por VO até avaliar deglutição','Providenciar acesso venoso'],cuidados:['Avaliar Glasgow e sinais neurológicos frequentemente','Prevenção de aspiração','Cuidados com pele (LP)','Estimulação e reabilitação precoce'],complicacoes:'Pneumonia aspirativa, LP, TVP, Disfagia, Depressão'},
+  {nome:'IAM — Infarto Agudo do Miocárdio',emoji:'🫀',cor:'#dc2626',bg:'#fef2f2',sinais:['Dor precordial em aperto ou queimação','Irradiação para braço esquerdo, mandíbula, dorso','Sudorese fria','Náusea e vômito','Dispneia','Palidez'],conduta:['Acionar médico imediatamente — emergência','Manter paciente em repouso absoluto','Decúbito semisentado (Fowler)','Oxigênio se SpO₂ < 94%','ECG de 12 derivações urgente','Acesso venoso calibroso','Monitorização contínua'],cuidados:['Monitorar PA e FC continuamente','Repouso absoluto no leito','Controle de dor — analgesia prescrita','Ambiente calmo — reduzir ansiedade'],complicacoes:'Parada cardiorrespiratória, Choque cardiogênico, Arritmias'},
+  {nome:'Sepse',emoji:'🦠',cor:'#059669',bg:'#f0fdf4',sinais:['Febre > 38°C ou hipotermia < 36°C','Taquicardia (FC > 90 bpm)','Taquipneia (FR > 20 irpm)','Confusão mental / agitação','Hipotensão (PAM < 65 mmHg)','Oligúria','Pele mosqueada'],conduta:['Bundle da sepse: colher hemoculturas ANTES do ATB','Antibiótico IV na 1ª hora','Reposição volêmica (SF 30 mL/kg em 3h)','Monitorar lactato','Vasopressor se hipotensão refratária','UTI se necessário'],cuidados:['Monitorar débito urinário (meta > 0,5 mL/kg/h)','Sinais vitais a cada hora','Controle da glicemia','Bundles de prevenção de IRAS'],complicacoes:'Choque séptico, Disfunção orgânica múltipla, Óbito'},
+  {nome:'Insuficiência Cardíaca (IC)',emoji:'💓',cor:'#2563eb',bg:'#eff6ff',sinais:['Dispneia aos esforços ou em repouso','Ortopneia (dispneia ao deitar)','Edema de MMII','Crepitações pulmonares','Turgência jugular','Fadiga intensa','Ganho de peso rápido'],conduta:['Diurético (furosemida) conforme prescrito','Decúbito elevado (Fowler)','Restrição hídrica e de sódio','Monitorar balanço hídrico','Pesar diariamente'],cuidados:['Controlar balanço hídrico rigorosamente','Pesar diariamente — mesmo horário','SpO₂ e FR frequentes','Prevenção de TVP'],complicacoes:'Edema agudo de pulmão, Choque cardiogênico, Arritmias'},
+  {nome:'DPOC — Doença Pulmonar Obstrutiva',emoji:'🫁',cor:'#0891b2',bg:'#f0f9ff',sinais:['Tosse crônica produtiva','Dispneia progressiva','Sibilos e roncos','Uso de musculatura acessória','Posição de tripé','Tórax em barril (enfisema)'],conduta:['O₂ com cautela (1-2 L/min — risco de depressão ventilatória)','Broncodilatador inalatório','Posição de Fowler','Fisioterapia respiratória','Drenagem postural'],cuidados:['Não ofertar O₂ em alto fluxo sem prescrição','Monitorar SpO₂ (meta 88-92%)','Incentivar tosse e expectoração','Nebulização conforme prescrição'],complicacoes:'Exacerbação aguda, Insuficiência respiratória, Cor pulmonale'},
+  {nome:'Insuficiência Renal Aguda (IRA)',emoji:'🫘',cor:'#6d28d9',bg:'#f5f3ff',sinais:['Oligúria (< 0,5 mL/kg/h) ou anúria','Edema','Hipertensão','Confusão mental (uremia)','Náusea e vômito','Dispneia (sobrecarga de volume)'],conduta:['Controle rigoroso de balanço hídrico','Restrição hídrica conforme prescrito','Monitorar eletrólitos (K+ elevado = emergência)','Diálise se indicada'],cuidados:['Pesar diariamente','Débito urinário horário','Evitar nefrotóxicos (AINEs, contraste)','Monitorar K+ — hipercalemia causa arritmia'],complicacoes:'Hipercalemia (parada cardíaca), Sobrecarga de volume, Uremia'},
+  {nome:'Anafilaxia',emoji:'⚠️',cor:'#ea580c',bg:'#fff7ed',sinais:['Urticária súbita, angioedema','Broncoespasmo, sibilos','Hipotensão grave','Taquicardia','Confusão mental','Vômito, dor abdominal'],conduta:['Adrenalina IM 0,3-0,5 mg (coxa lateral) — IMEDIATO','Decúbito dorsal com MMII elevados','O₂ alto fluxo','Acesso venoso + SF','Corticoide e anti-histamínico IV','Acionar médico'],cuidados:['Identificar e remover alérgeno','Monitorar PA e FC continuamente','Ter adrenalina sempre disponível em unidades de saúde','Registrar alergia em prontuário'],complicacoes:'Choque anafilático, Parada cardiorrespiratória'},
+];
+
+// ===== DADOS: QUIZ =====
+const PERGUNTAS=[
+  // Farmacologia
+  {q:'Qual é o antídoto da morfina?',ops:['Flumazenil','Naloxona','Protamina','Atropina'],r:1,tema:'farmacologia',exp:'Naloxona é o antagonista opioide — reverte depressão respiratória por morfina e outros opioides.'},
+  {q:'A dipirona deve ser infundida lentamente pois o principal risco é:',ops:['Hipoglicemia','Bradicardia','Hipotensão','Hipertermia'],r:2,tema:'farmacologia',exp:'Infusão rápida de dipirona causa vasodilatação e hipotensão. Sempre infundir em 100mL em 15 minutos.'},
+  {q:'O KCl nunca deve ser administrado em:',ops:['Infusão lenta diluída','Bolus intravenoso direto','Acesso central diluído','Infusão em 60 minutos'],r:1,tema:'farmacologia',exp:'KCl em bolus causa parada cardíaca. É medicamento de alta vigilância.'},
+  {q:'Qual medicamento é antídoto do midazolam?',ops:['Naloxona','Protamina','Flumazenil','Vitamina K'],r:2,tema:'farmacologia',exp:'Flumazenil é o antagonista dos benzodiazepínicos como midazolam e diazepam.'},
+  {q:'O omeprazol pertence à classe dos:',ops:['Anti-histamínicos H2','Inibidores da bomba de prótons','Antiácidos','Procinéticos'],r:1,tema:'farmacologia',exp:'Omeprazol é IBP (Inibidor da Bomba de Prótons). Inibe a H+/K+-ATPase.'},
+  // Anatomia
+  {q:'Taquicardia é definida como FC acima de:',ops:['60 bpm','80 bpm','100 bpm','120 bpm'],r:2,tema:'sinais',exp:'FC > 100 bpm em adultos = taquicardia. FC < 60 bpm = bradicardia.'},
+  {q:'Oligúria é definida como diurese menor que:',ops:['1 mL/kg/h','0,5 mL/kg/h','2 mL/kg/h','100 mL/24h'],r:1,tema:'anatomia',exp:'Oligúria = diurese < 0,5 mL/kg/h ou < 400 mL/24h. Sinal de alerta renal.'},
+  {q:'O sufixo "-ite" significa:',ops:['Ausência de','Inflamação','Remoção cirúrgica','Doença'],r:1,tema:'anatomia',exp:'-ite = inflamação. Ex: hepatite (inflamação do fígado), gastrite (estômago).'},
+  {q:'Hipóxia significa:',ops:['Excesso de O₂ nos tecidos','Baixo nível de O₂ nos tecidos','Parada respiratória','Excesso de CO₂'],r:1,tema:'anatomia',exp:'Hipóxia = baixa concentração de O₂ nos tecidos. Hipoxemia = baixo O₂ no sangue.'},
+  {q:'O sistema urinário é responsável por filtrar o sangue nos:',ops:['Glomérulos renais','Alvéolos pulmonares','Vilosidades intestinais','Hepatócitos'],r:0,tema:'anatomia',exp:'Os glomérulos são estruturas nos rins que filtram o sangue e formam a urina.'},
+  // Procedimentos
+  {q:'A injeção intradérmica (ID) é feita em ângulo de:',ops:['90°','45°','30°','10-15°'],r:3,tema:'procedimentos',exp:'ID: 10-15° com bisel para cima para formar pápula. IM: 90°, SC: 45°.'},
+  {q:'Na punção venosa, o garrote deve ser colocado:',ops:['Sobre a veia','10-15 cm acima do local','No local da punção','5 cm abaixo'],r:1,tema:'procedimentos',exp:'O garrote deve ficar 10-15 cm acima do local de punção para distender a veia.'},
+  {q:'Na SNG, como se confirma o posicionamento?',ops:['Aspirar e auscultar borborismo ao insuflar ar','Raio-X somente','Infundir água e observar','Medir a temperatura'],r:0,tema:'procedimentos',exp:'Aspirar conteúdo gástrico e/ou auscultar borborismo ao insuflar 20 mL de ar no epigástrio. NUNCA iniciar dieta sem confirmar.'},
+  {q:'O volume máximo para injeção IM no deltoide é:',ops:['5 mL','3 mL','2 mL','10 mL'],r:2,tema:'procedimentos',exp:'Deltoide: máximo 2 mL. Glúteo ventroglúteo: até 5 mL.'},
+  {q:'Na coleta de sangue, qual tubo é coletado primeiro?',ops:['Tampa roxa (EDTA)','Tampa azul (citrato)','Hemocultura','Tampa amarela'],r:2,tema:'procedimentos',exp:'Ordem: Hemocultura → Azul (citrato) → Vermelho → Amarelo → Verde → Roxo → Cinza.'},
+  // Segurança
+  {q:'Quantos certos devem ser verificados antes de administrar um medicamento?',ops:['5','7','9','12'],r:2,tema:'seguranca',exp:'9 certos: paciente, medicamento, dose, via, horário, validade, registro, ação e forma.'},
+  {q:'A Meta 1 da OMS refere-se a:',ops:['Higienização das mãos','Identificar corretamente o paciente','Comunicação entre profissionais','Cirurgia segura'],r:1,tema:'seguranca',exp:'Meta 1: Identificar corretamente o paciente — usar 2 identificadores (nome + data de nascimento).'},
+  {q:'A Escala de MORSE avalia o risco de:',ops:['Lesão por pressão','Desnutrição','Queda','Flebite'],r:2,tema:'seguranca',exp:'Escala de MORSE: risco de quedas. Braden: risco de lesão por pressão.'},
+  {q:'O SBAR é uma técnica de:',ops:['Curativo','Comunicação entre profissionais','Avaliação neurológica','Punção venosa'],r:1,tema:'seguranca',exp:'SBAR: Situação, Background, Avaliação, Recomendação. Técnica de comunicação padronizada (Meta 2 OMS).'},
+  {q:'Qual é a temperatura corporal considerada febre em adultos?',ops:['> 36,5°C','> 37,0°C','> 37,8°C','> 39,0°C'],r:2,tema:'sinais',exp:'Febre = temperatura > 37,8°C. Hipertermia grave > 40°C. Hipotermia < 35°C.'},
+];
+
+// ===== RENDER FERIDAS =====
+let feridaTab='tecidos';
+function irFerida(t,btn){
+  feridaTab=t;
+  document.querySelectorAll('#tab-feridas .sv-tab').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  ['tecidos','coberturas','classificacao'].forEach(id=>{
+    document.getElementById('fp-'+id).style.display=id===t?'block':'none';
+  });
+}
+function renderFeridas(){
+  document.getElementById('fp-tecidos').innerHTML=TECIDOS.map(t=>`
+    <div class="tecido-card" style="background:${t.bg};border-color:${t.cor}">
+      <div class="tecido-nome" style="color:${t.cor}">${t.emoji} ${t.nome}</div>
+      <div class="tecido-desc">${t.desc}</div>
+      <div style="margin-top:8px;padding:7px 10px;background:rgba(255,255,255,.7);border-radius:9px;font-size:12px;font-weight:700;color:${t.cor}">
+        💊 Cobertura: ${t.cobertura}
+      </div>
+    </div>`).join('');
+
+  document.getElementById('fp-coberturas').innerHTML=COBERTURAS.map(c=>`
+    <div class="cobertura-card">
+      <div class="cob-nome">${c.nome}</div>
+      <div class="cob-ind">✅ Indicação: ${c.ind}</div>
+      <div class="cob-contra">❌ Contraindicação: ${c.contra}</div>
+      <div class="cob-obs">ℹ️ ${c.obs}</div>
+    </div>`).join('');
+
+  document.getElementById('fp-classificacao').innerHTML=CLASSIF_FERIDAS.map(g=>`
+    <div class="sec-title">${g.tipo}</div>
+    ${g.itens.map(i=>`<div class="item-card">
+      <div class="item-title" style="color:var(--p)">${i.n}</div>
+      <div class="item-body">${i.d}</div>
+    </div>`).join('')}`).join('');
+}
+
+// ===== RENDER PATOLOGIAS =====
+function renderPat(filtro=''){
+  const lista=filtro?PATOLOGIAS.filter(p=>p.nome.toLowerCase().includes(filtro.toLowerCase())):PATOLOGIAS;
+  document.getElementById('pat-lista').innerHTML=lista.map((p,i)=>`
+    <div class="pat-card">
+      <div class="pat-header" onclick="togglePat(${i})" style="background:${p.bg}">
+        <div>
+          <div class="pat-titulo" style="color:${p.cor}">${p.emoji} ${p.nome}</div>
+        </div>
+        <span style="font-size:11px;transition:transform .25s;color:${p.cor}" id="pat-arr-${i}">▼</span>
+      </div>
+      <div class="pat-body" id="pat-body-${i}">
+        <div class="pat-sec">🔍 Sinais e Sintomas</div>
+        ${p.sinais.map(s=>`<div class="pat-item">${s}</div>`).join('')}
+        <div class="pat-sec">🏥 Conduta de Enfermagem</div>
+        ${p.conduta.map(c=>`<div class="pat-item">${c}</div>`).join('')}
+        <div class="pat-sec">⚠️ Cuidados Especiais</div>
+        ${p.cuidados.map(c=>`<div class="pat-item">${c}</div>`).join('')}
+        <div style="margin-top:10px;padding:8px 11px;background:#fef2f2;border:1px solid #fca5a5;border-radius:9px;font-size:12px;font-weight:700;color:#991b1b">
+          🚨 Complicações: ${p.complicacoes}
+        </div>
+      </div>
+    </div>`).join('');
+}
+function togglePat(i){
+  const b=document.getElementById('pat-body-'+i),a=document.getElementById('pat-arr-'+i);
+  const o=b.classList.toggle('open');a.style.transform=o?'rotate(180deg)':'';
+}
+function filtrarPat(){renderPat(document.getElementById('pat-busca').value);}
+
+// ===== QUIZ =====
+let quizPergs=[],quizIdx=0,quizAcertos=0,quizRespondida=false;
+
+function iniciarQuiz(){
+  const tema=document.getElementById('quiz-tema').value;
+  const pool=tema==='todos'?PERGUNTAS:PERGUNTAS.filter(p=>p.tema===tema);
+  if(pool.length<3){alert('Poucos conteúdos neste tema. Escolha outro!');return;}
+  quizPergs=[...pool].sort(()=>Math.random()-.5).slice(0,Math.min(10,pool.length));
+  quizIdx=0;quizAcertos=0;
+  document.getElementById('quiz-inicio').style.display='none';
+  document.getElementById('quiz-resultado').style.display='none';
+  document.getElementById('quiz-jogo').style.display='block';
+  mostrarPergunta();
+}
+
+function mostrarPergunta(){
+  const p=quizPergs[quizIdx];
+  quizRespondida=false;
+  const prog=((quizIdx)/quizPergs.length*100).toFixed(0);
+  document.getElementById('quiz-jogo').innerHTML=`
+    <div class="quiz-prog"><div class="quiz-prog-fill" style="width:${prog}%"></div></div>
+    <div style="display:flex;justify-content:space-between;margin-bottom:14px;font-size:12px;font-weight:700;color:var(--soft)">
+      <span>Pergunta ${quizIdx+1} de ${quizPergs.length}</span>
+      <span style="color:var(--p)">✓ ${quizAcertos} corretas</span>
+    </div>
+    <div style="background:#fff;border-radius:14px;padding:16px;margin-bottom:14px;border:1.5px solid #f1f5f9;font-size:15px;font-weight:800;line-height:1.5">
+      ${p.q}
+    </div>
+    ${p.ops.map((op,i)=>`<button class="quiz-opcao" id="qop-${i}" onclick="responder(${i})">${String.fromCharCode(65+i)}) ${op}</button>`).join('')}
+    <div id="quiz-exp" style="display:none;margin-top:10px"></div>
+    <button id="btn-prox" onclick="proximaPergunta()" style="display:none;margin-top:10px" class="btn btn-primary btn-full">
+      ${quizIdx+1<quizPergs.length?'Próxima →':'Ver resultado 🏆'}
+    </button>`;
+}
+
+function responder(idx){
+  if(quizRespondida)return;
+  quizRespondida=true;
+  const p=quizPergs[quizIdx];
+  const certa=p.r===idx;
+  if(certa)quizAcertos++;
+  document.querySelectorAll('.quiz-opcao').forEach((btn,i)=>{
+    btn.disabled=true;
+    if(i===p.r)btn.classList.add('certa');
+    else if(i===idx&&!certa)btn.classList.add('errada');
+  });
+  const exp=document.getElementById('quiz-exp');
+  exp.style.display='block';
+  exp.innerHTML=`<div style="background:${certa?'#f0fdf4':'#fef2f2'};border:1.5px solid ${certa?'#86efac':'#fca5a5'};border-radius:11px;padding:11px 13px;font-size:13px;font-weight:700;color:${certa?'#15803d':'#991b1b'}">
+    ${certa?'✅ Correto!':'❌ Incorreto!'} ${p.exp}
+  </div>`;
+  document.getElementById('btn-prox').style.display='flex';
+}
+
+function proximaPergunta(){
+  quizIdx++;
+  if(quizIdx>=quizPergs.length){mostrarResultado();return;}
+  mostrarPergunta();
+}
+
+function mostrarResultado(){
+  document.getElementById('quiz-jogo').style.display='none';
+  document.getElementById('quiz-resultado').style.display='block';
+  const pct=Math.round(quizAcertos/quizPergs.length*100);
+  const emoji=pct>=80?'🏆':pct>=60?'😊':pct>=40?'📚':'💪';
+  const msg=pct>=80?'Excelente! Você está pronto(a)!':pct>=60?'Muito bom! Continue estudando!':pct>=40?'Bom começo! Revise o conteúdo.':'Não desista! Estude e tente novamente.';
+  // Salvar recorde
+  const recorde=parseInt(localStorage.getItem('ef_quiz_recorde')||'0');
+  if(pct>recorde)localStorage.setItem('ef_quiz_recorde',pct);
+  document.getElementById('quiz-resultado').innerHTML=`
+    <div style="background:linear-gradient(135deg,#0f0a1a,#1e0a3a);border-radius:20px;padding:28px;text-align:center;margin-bottom:16px">
+      <div style="font-size:48px;margin-bottom:10px">${emoji}</div>
+      <div style="font-size:36px;font-weight:900;color:#a78bfa">${pct}%</div>
+      <div style="font-size:16px;color:#fff;font-weight:800;margin-top:4px">${quizAcertos} de ${quizPergs.length} corretas</div>
+      <div style="font-size:13px;color:rgba(255,255,255,.5);margin-top:6px;font-weight:600">${msg}</div>
+    </div>
+    <button class="btn btn-primary btn-full" onclick="reiniciarQuiz()" style="margin-bottom:8px">🔄 Tentar novamente</button>
+    <button class="btn btn-secondary btn-full" onclick="voltarInicio()">← Voltar ao início</button>`;
+}
+
+function reiniciarQuiz(){
+  document.getElementById('quiz-resultado').style.display='none';
+  iniciarQuiz();
+}
+function voltarInicio(){
+  document.getElementById('quiz-resultado').style.display='none';
+  document.getElementById('quiz-inicio').style.display='block';
+  const rec=localStorage.getItem('ef_quiz_recorde');
+  if(rec)document.getElementById('quiz-recorde').textContent='🏆 Recorde: '+rec+'%';
+}
+
+init();
+</script>
+</body>
+</html>
