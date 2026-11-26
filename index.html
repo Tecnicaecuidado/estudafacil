@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>EstudaFácil — @tecniecuidado</title>
+<title>EstudaFácil — @tecnica_e_cuidado</title>
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
 <style>
 :root{--p:#7c3aed;--pd:#6d28d9;--pl:#a78bfa;--pp:#f5f3ff;--text:#1e1b2e;--soft:#64748b;--bg:#f8f7fc;--white:#fff;--radius:18px;}
@@ -225,7 +225,7 @@ body{font-family:'Nunito',sans-serif;background:var(--bg);color:var(--text);min-
   <div class="ac-card">
     <div class="ac-icon">📚</div>
     <div class="ac-title">Estuda<em>Fácil</em></div>
-    <div class="ac-sub">@tecniecuidado</div>
+    <div class="ac-sub">@tecnica_e_cuidado</div>
     <label class="ac-label">Código de acesso</label>
     <div class="ac-iw">
       <input class="ac-input" type="password" id="ac-cod" placeholder="Digite seu código..." autocomplete="off" spellcheck="false">
@@ -233,7 +233,7 @@ body{font-family:'Nunito',sans-serif;background:var(--bg);color:var(--text);min-
     </div>
     <button class="ac-btn" onclick="verificar()">Entrar no app →</button>
     <div class="ac-erro" id="ac-erro">❌ Código inválido. Tente novamente.</div>
-    <div class="ac-footer">Não tem código? Fale com <strong>@tecniecuidado</strong></div>
+    <div class="ac-footer">Não tem código? Fale com <strong>@tecnica_e_cuidado</strong></div>
   </div>
 </div>
 
@@ -271,7 +271,7 @@ body{font-family:'Nunito',sans-serif;background:var(--bg);color:var(--text);min-
     <div class="tab-panel active" id="tab-home">
       <div class="home-hero">
         <h2>Estuda<em>Fácil</em></h2>
-        <p>Seu guia de estudo para técnico de enfermagem • @tecniecuidado</p>
+        <p>Seu guia de estudo para técnico de enfermagem • @tecnica_e_cuidado</p>
         <div class="home-stats">
           <div class="hs"><div class="hs-n">11</div><div class="hs-l">Sistemas</div></div>
           <div class="hs"><div class="hs-n">50+</div><div class="hs-l">Termos</div></div>
@@ -434,15 +434,18 @@ body{font-family:'Nunito',sans-serif;background:var(--bg);color:var(--text);min-
 
 <script>
 // ===== ACESSO =====
-const CODIGOS=["ESTUDA2024","ESTUDA001","ESTUDA002","ESTUDA003","ESTUDA004","ESTUDA005","TECNIE-ESTUDA","BASE2024","TECNIE2024","ESPECIAL2024"];
+const SALT='tc-ef_acesso';
+const HASHES=['c53f24ebf0b42b17e1c4036e51fab047f8f32744a0c11a651a34e3a4cde24bd1'];
+async function hashCod(t){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(SALT+t));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('');}
 function init(){
-  if(localStorage.getItem('ef_acesso')==='ok'){mostrarApp();return;}
+  if(HASHES.includes(localStorage.getItem('ef_acesso'))){mostrarApp();return;}
   document.getElementById('ac-cod').addEventListener('keypress',e=>{if(e.key==='Enter')verificar();});
 }
-function verificar(){
+async function verificar(){
   const c=document.getElementById('ac-cod').value.trim().toUpperCase();
-  if(CODIGOS.includes(c)){
-    localStorage.setItem('ef_acesso','ok');
+  const hc=await hashCod(c);
+  if(HASHES.includes(hc)){
+    localStorage.setItem('ef_acesso',hc);
     const b=document.querySelector('.ac-btn');b.textContent='✓ Acesso liberado!';b.style.background='linear-gradient(135deg,#22c55e,#16a34a)';
     setTimeout(mostrarApp,600);
   }else{
@@ -523,7 +526,7 @@ const FARMACOS=[
   {med:'Vancomicina',classe:'Antibiótico — Glicopeptídeo',acao:'Inibe síntese da parede celular em bactérias gram-positivas (MRSA).',ef:'"Síndrome do homem vermelho" (infusão rápida), nefrotoxicidade',via:'IV'},
   {med:'Metronidazol',classe:'Antibiótico / Antiparasitário',acao:'Causa dano ao DNA de bactérias anaeróbias e protozoários.',ef:'Sabor metálico, náusea, neuropatia periférica',via:'VO, IV'},
   {med:'Omeprazol',classe:'Inibidor da Bomba de Prótons (IBP)',acao:'Inibe irreversivelmente a H⁺/K⁺-ATPase nas células parietais, reduzindo ácido gástrico.',ef:'Hipomagnesemia (uso prolongado), cefaleia',via:'VO, IV'},
-  {med:'Ranitidina',classe:'Antagonista H2',acao:'Bloqueia receptores H2 da histamina nas células parietais, reduzindo secreção ácida.',ef:'Cefaleia, constipação (pouco frequente)',via:'VO, IV, IM'},
+  {med:'Famotidina',classe:'Antagonista H2',acao:'Bloqueia receptores H2 da histamina nas células parietais, reduzindo secreção ácida.',ef:'Cefaleia, tontura, constipação',via:'VO'},
   {med:'Metoclopramida',classe:'Antiemético / Procinético',acao:'Antagonista dopaminérgico (D2). Aumenta motilidade gástrica e tem efeito antiemético central.',ef:'Discinesia tardia, sinais extrapiramidais',via:'VO, IV, IM'},
   {med:'Ondansetrona',classe:'Antiemético — Antagonista 5-HT3',acao:'Bloqueia receptores serotoninérgicos 5-HT3 no SNC e trato GI, inibindo o reflexo do vômito.',ef:'Cefaleia, constipação, prolongamento QT',via:'VO, IV, IM'},
   {med:'Captopril',classe:'Anti-hipertensivo — IECA',acao:'Inibe a Enzima Conversora de Angiotensina (ECA), reduzindo angiotensina II e aldosterona.',ef:'Tosse seca (característico), hipotensão, hipercalemia',via:'VO'},
@@ -1217,14 +1220,58 @@ const PERGUNTAS=[
   // Procedimentos
   {q:'A injeção intradérmica (ID) é feita em ângulo de:',ops:['90°','45°','30°','10-15°'],r:3,tema:'procedimentos',exp:'ID: 10-15° com bisel para cima para formar pápula. IM: 90°, SC: 45°.'},
   {q:'Na punção venosa, o garrote deve ser colocado:',ops:['Sobre a veia','10-15 cm acima do local','No local da punção','5 cm abaixo'],r:1,tema:'procedimentos',exp:'O garrote deve ficar 10-15 cm acima do local de punção para distender a veia.'},
-  {q:'Na SNG, como se confirma o posicionamento?',ops:['Aspirar e auscultar borborismo ao insuflar ar','Raio-X somente','Infundir água e observar','Medir a temperatura'],r:0,tema:'procedimentos',exp:'Aspirar conteúdo gástrico e/ou auscultar borborismo ao insuflar 20 mL de ar no epigástrio. NUNCA iniciar dieta sem confirmar.'},
+  {q:'Qual é o método padrão-ouro para confirmar a posição da sonda antes de iniciar a dieta?',ops:['Ausculta após injetar ar','Raio-X','Colocar a ponta da sonda na água','Medir a temperatura'],r:1,tema:'procedimentos',exp:'O raio-X é o padrão-ouro. À beira do leito, aspirar o conteúdo e medir o pH ajuda, mas a ausculta com ar sozinha não é confiável. Nunca iniciar a dieta sem confirmar.'},
   {q:'O volume máximo para injeção IM no deltoide é:',ops:['5 mL','3 mL','2 mL','10 mL'],r:2,tema:'procedimentos',exp:'Deltoide: máximo 2 mL. Glúteo ventroglúteo: até 5 mL.'},
   {q:'Na coleta de sangue, qual tubo é coletado primeiro?',ops:['Tampa roxa (EDTA)','Tampa azul (citrato)','Hemocultura','Tampa amarela'],r:2,tema:'procedimentos',exp:'Ordem: Hemocultura → Azul (citrato) → Vermelho → Amarelo → Verde → Roxo → Cinza.'},
   // Segurança
-  {q:'Quantos certos devem ser verificados antes de administrar um medicamento?',ops:['5','7','9','12'],r:2,tema:'seguranca',exp:'9 certos: paciente, medicamento, dose, via, horário, validade, registro, ação e forma.'},
+  {q:'Quantos certos devem ser verificados antes de administrar um medicamento?',ops:['5','7','9','12'],r:2,tema:'seguranca',exp:'9 certos: paciente, medicamento, via, hora, dose, registro, orientação, forma e resposta.'},
   {q:'A Meta 1 da OMS refere-se a:',ops:['Higienização das mãos','Identificar corretamente o paciente','Comunicação entre profissionais','Cirurgia segura'],r:1,tema:'seguranca',exp:'Meta 1: Identificar corretamente o paciente — usar 2 identificadores (nome + data de nascimento).'},
   {q:'A Escala de MORSE avalia o risco de:',ops:['Lesão por pressão','Desnutrição','Queda','Flebite'],r:2,tema:'seguranca',exp:'Escala de MORSE: risco de quedas. Braden: risco de lesão por pressão.'},
   {q:'O SBAR é uma técnica de:',ops:['Curativo','Comunicação entre profissionais','Avaliação neurológica','Punção venosa'],r:1,tema:'seguranca',exp:'SBAR: Situação, Background, Avaliação, Recomendação. Técnica de comunicação padronizada (Meta 2 OMS).'},
+  // Farmacologia (novas)
+  {q:'Qual é o antídoto da heparina não fracionada?',ops:['Vitamina K','Protamina','Naloxona','Flumazenil'],r:1,tema:'farmacologia',exp:'O sulfato de protamina neutraliza a heparina. A vitamina K é usada para reverter a varfarina.'},
+  {q:'Para reverter o efeito da varfarina, usa-se:',ops:['Protamina','Atropina','Vitamina K (fitomenadiona)','Glucagon'],r:2,tema:'farmacologia',exp:'A fitomenadiona (vitamina K) repõe os fatores de coagulação bloqueados pela varfarina.'},
+  {q:'A vancomicina infundida rápido demais pode causar:',ops:['Hipoglicemia','Síndrome do homem vermelho','Bradicardia','Hipotermia'],r:1,tema:'farmacologia',exp:'Infusão rápida libera histamina e causa rubor no rosto, pescoço e tronco. Infundir em no mínimo 60 minutos.'},
+  {q:'Qual insulina pode ser administrada por via endovenosa?',ops:['NPH','Regular','Glargina','Degludeca'],r:1,tema:'farmacologia',exp:'Só a insulina regular pode ser feita EV, por exemplo em bomba na cetoacidose. As demais são apenas SC.'},
+  {q:'A benzilpenicilina benzatina deve ser administrada por via:',ops:['Endovenosa','Subcutânea','Intramuscular profunda','Intradérmica'],r:2,tema:'farmacologia',exp:'Benzatina é suspensão: só IM profunda, no glúteo. Nunca EV, porque pode causar embolia e parada cardíaca.'},
+  {q:'A anfotericina B convencional deve ser diluída em:',ops:['SF 0,9%','SG 5%','Ringer lactato','Qualquer soro'],r:1,tema:'farmacologia',exp:'A anfotericina B precipita em soluções com cloreto de sódio. Diluir sempre em SG 5%.'},
+  {q:'Na hipoglicemia grave sem acesso venoso, qual medicamento pode ser aplicado IM?',ops:['Insulina','Glucagon','Adrenalina','Furosemida'],r:1,tema:'farmacologia',exp:'O glucagon IM ou SC libera a glicose do fígado e é usado quando não há acesso venoso.'},
+  {q:'Como deve ser administrada a adenosina?',ops:['Infusão em 1 hora','Diluída em 250 mL','Bolus rápido seguido de flush de SF','Intramuscular'],r:2,tema:'farmacologia',exp:'A adenosina age em segundos. Aplicar em bolus rápido no acesso mais próximo do coração, seguido de flush de SF.'},
+  {q:'No uso de sulfato de magnésio, qual sinal indica intoxicação?',ops:['Hipertensão','Perda do reflexo patelar','Taquicardia','Febre'],r:1,tema:'farmacologia',exp:'Perda do reflexo patelar, FR baixa e diurese reduzida indicam intoxicação. O antídoto é o gluconato de cálcio.'},
+  {q:'Qual distúrbio eletrolítico é mais comum com o uso de furosemida?',ops:['Hipercalemia','Hipocalemia','Hipercalcemia','Hipernatremia grave'],r:1,tema:'farmacologia',exp:'A furosemida elimina potássio junto com a água. Ficar atento a cãibras, fraqueza e arritmias.'},
+  // Anatomia e termos (novas)
+  {q:'O prefixo "hemi-" significa:',ops:['Sangue','Metade','Fígado','Abaixo'],r:1,tema:'anatomia',exp:'Hemi = metade. Ex: hemiplegia (paralisia de metade do corpo). Hemato/hemo = sangue.'},
+  {q:'Disúria significa:',ops:['Ausência de urina','Dor ou dificuldade para urinar','Sangue na urina','Excesso de urina'],r:1,tema:'anatomia',exp:'Disúria = dor ou ardência ao urinar. Hematúria = sangue na urina. Poliúria = excesso de urina.'},
+  {q:'Hematúria é:',ops:['Vômito com sangue','Sangue na urina','Sangue nas fezes','Sangue no escarro'],r:1,tema:'anatomia',exp:'Hematúria = sangue na urina. Hematêmese = vômito com sangue. Hemoptise = sangue no escarro.'},
+  {q:'Dispneia significa:',ops:['Dificuldade para respirar','Dificuldade para engolir','Dor no peito','Tosse seca'],r:0,tema:'anatomia',exp:'Dispneia = falta de ar. Disfagia = dificuldade para engolir.'},
+  {q:'O sufixo "-ectomia" indica:',ops:['Inflamação','Abertura cirúrgica','Remoção cirúrgica','Sutura'],r:2,tema:'anatomia',exp:'-ectomia = retirada. Ex: apendicectomia. -tomia = abertura. -rrafia = sutura.'},
+  {q:'A valva entre o átrio esquerdo e o ventrículo esquerdo é a:',ops:['Tricúspide','Mitral','Pulmonar','Aórtica'],r:1,tema:'anatomia',exp:'Mitral (bicúspide) fica do lado esquerdo. A tricúspide fica entre o átrio e o ventrículo direitos.'},
+  {q:'Anúria é a diurese menor que:',ops:['400 mL em 24 h','100 mL em 24 h','1 litro em 24 h','2 litros em 24 h'],r:1,tema:'anatomia',exp:'Anúria = menos de 100 mL em 24 h. Oligúria = menos de 400 mL em 24 h.'},
+  {q:'Bradipneia é:',ops:['FR acima de 20 irpm','FR abaixo de 12 irpm','Ausência de respiração','Respiração ruidosa'],r:1,tema:'anatomia',exp:'Bradipneia = respiração lenta, abaixo de 12 irpm. Taquipneia = acima de 20. Apneia = ausência.'},
+  // Procedimentos (novas)
+  {q:'Para injeção IM de maior volume em adultos, o local mais seguro é:',ops:['Deltoide','Ventroglútea (Hochstetter)','Antebraço','Abdome'],r:1,tema:'procedimentos',exp:'A região ventroglútea tem poucos vasos e nervos e aceita até 5 mL em adultos.'},
+  {q:'Na glicemia capilar, a punção deve ser feita:',ops:['No centro da polpa digital','Na lateral da polpa digital','Embaixo da unha','Na palma da mão'],r:1,tema:'procedimentos',exp:'A lateral do dedo tem menos terminações nervosas, então dói menos. Fazer rodízio entre os dedos.'},
+  {q:'Qual a posição indicada para lavagem intestinal (enema)?',ops:['Trendelenburg','Sims (lateral esquerda)','Fowler','Prona'],r:1,tema:'procedimentos',exp:'Na posição de Sims, o líquido acompanha o trajeto natural do cólon sigmoide e descendente.'},
+  {q:'Na posição de Fowler, a cabeceira fica elevada a:',ops:['0°','15°','45° a 60°','90° com pernas elevadas'],r:2,tema:'procedimentos',exp:'Fowler: 45° a 60°. Semi-Fowler: cerca de 30°. Usada para facilitar a respiração e prevenir broncoaspiração.'},
+  {q:'Na RCP em adulto, a frequência das compressões deve ser de:',ops:['60 a 80/min','80 a 100/min','100 a 120/min','120 a 140/min'],r:2,tema:'procedimentos',exp:'Compressões de 100 a 120 por minuto, permitindo o retorno total do tórax entre elas.'},
+  {q:'Na RCP em adulto, a profundidade das compressões é de:',ops:['2 a 3 cm','3 a 4 cm','5 a 6 cm','7 a 8 cm'],r:2,tema:'procedimentos',exp:'Comprimir de 5 a 6 cm, minimizando as interrupções.'},
+  {q:'Após administrar medicamento pela sonda, deve-se:',ops:['Aspirar o conteúdo gástrico','Lavar a sonda com água','Fechar sem lavar','Elevar as pernas do paciente'],r:1,tema:'procedimentos',exp:'Lavar a sonda com água antes, entre e depois de cada medicamento evita obstrução e interação.'},
+  // Segurança do paciente (novas)
+  {q:'Quanto tempo deve durar a higiene das mãos com água e sabão?',ops:['10 a 15 segundos','20 a 30 segundos','40 a 60 segundos','3 minutos'],r:2,tema:'seguranca',exp:'Água e sabão: 40 a 60 segundos. Fricção com preparação alcoólica: 20 a 30 segundos.'},
+  {q:'Quanto tempo deve durar a fricção das mãos com álcool?',ops:['5 segundos','20 a 30 segundos','40 a 60 segundos','2 minutos'],r:1,tema:'seguranca',exp:'A fricção com preparação alcoólica leva de 20 a 30 segundos, até as mãos secarem.'},
+  {q:'A Escala de Braden avalia o risco de:',ops:['Queda','Lesão por pressão','Flebite','Broncoaspiração'],r:1,tema:'seguranca',exp:'Braden avalia percepção sensorial, umidade, atividade, mobilidade, nutrição e fricção. Quanto menor a pontuação, maior o risco.'},
+  {q:'Medicamentos de alta vigilância exigem:',ops:['Diluição em 1000 mL','Dupla checagem','Uso apenas oral','Nenhum cuidado especial'],r:1,tema:'seguranca',exp:'Erros com esses medicamentos causam danos graves. A dupla checagem no preparo e na administração reduz o risco.'},
+  {q:'Quantos identificadores, no mínimo, devem ser conferidos antes de um procedimento?',ops:['1','2','3','4'],r:1,tema:'seguranca',exp:'No mínimo 2, como nome completo e data de nascimento. Número do leito nunca serve como identificador.'},
+  {q:'A Meta 5 de segurança do paciente trata de:',ops:['Cirurgia segura','Higiene das mãos para reduzir infecções','Prevenção de quedas','Identificação do paciente'],r:1,tema:'seguranca',exp:'Meta 5: higienizar as mãos para reduzir o risco de infecções relacionadas à assistência.'},
+  {q:'A Meta 6 de segurança do paciente trata de:',ops:['Reduzir o risco de quedas e lesão por pressão','Comunicação efetiva','Medicamentos de alta vigilância','Cirurgia segura'],r:0,tema:'seguranca',exp:'Meta 6: reduzir o risco de quedas e de lesões por pressão.'},
+  // Sinais vitais (novas)
+  {q:'Qual é a frequência respiratória normal em adultos?',ops:['8 a 10 irpm','12 a 20 irpm','22 a 30 irpm','30 a 40 irpm'],r:1,tema:'sinais',exp:'Adulto: 12 a 20 irpm. Abaixo de 12 = bradipneia. Acima de 20 = taquipneia.'},
+  {q:'Bradicardia em adultos é a FC abaixo de:',ops:['40 bpm','50 bpm','60 bpm','80 bpm'],r:2,tema:'sinais',exp:'Bradicardia = FC menor que 60 bpm. Taquicardia = FC maior que 100 bpm.'},
+  {q:'Em adulto sem doença pulmonar, a SpO₂ esperada é:',ops:['A partir de 80%','A partir de 88%','95% a 100%','Sempre 100%'],r:2,tema:'sinais',exp:'O esperado é 95% a 100%. Em pacientes com DPOC, a meta costuma ser de 88% a 92%.'},
+  {q:'Em adultos, a hipertensão arterial é considerada a partir de:',ops:['120 x 80 mmHg','130 x 85 mmHg','140 x 90 mmHg','160 x 100 mmHg'],r:2,tema:'sinais',exp:'PA maior ou igual a 140 x 90 mmHg em medidas repetidas caracteriza hipertensão.'},
+  {q:'Hipotermia é a temperatura corporal abaixo de:',ops:['36,5 °C','36 °C','35 °C','33 °C'],r:2,tema:'sinais',exp:'Hipotermia = temperatura central abaixo de 35 °C.'},
+  {q:'Qual a pontuação mínima da Escala de Coma de Glasgow?',ops:['0','1','3','5'],r:2,tema:'sinais',exp:'Glasgow vai de 3 a 15. Com 8 ou menos, avaliar a necessidade de proteger a via aérea.'},
+  {q:'Hipoglicemia em adulto é a glicemia abaixo de:',ops:['100 mg/dL','70 mg/dL','50 mg/dL','120 mg/dL'],r:1,tema:'sinais',exp:'Glicemia menor que 70 mg/dL é hipoglicemia. Abaixo de 54 mg/dL é considerada clinicamente importante.'},
   {q:'Qual é a temperatura corporal considerada febre em adultos?',ops:['> 36,5°C','> 37,0°C','> 37,8°C','> 39,0°C'],r:2,tema:'sinais',exp:'Febre = temperatura > 37,8°C. Hipertermia grave > 40°C. Hipotermia < 35°C.'},
 ];
 
